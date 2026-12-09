@@ -41,7 +41,10 @@ Because a Family Link tablet can't open the browser, install the APK directly:
    **Settings / App permissions** → turn on **Apps from unknown sources**. (Menu names differ a little between Family Link versions.)
 3. **Move the APK to the tablet:** USB cable, Quick Share, or Google Drive.
 4. **On the tablet:** open the APK with *Files*. If asked, allow *Files* to "install unknown apps", then tap **Install**.
-5. Open LunchPack, set it up, and allow notifications when asked (needed for reminders).
+5. Open LunchPack. **Grown-ups go first** (about 2 minutes): paste the school's MealViewer link, check the
+   every-day foods and weekly passes, and turn on reminders (Android asks *you* to allow notifications).
+   Then hand the tablet over: your kid picks a name and a buddy and starts rating foods.
+   Reinstalling? The first screen can restore a backup instead.
 6. Optional: turn **Apps from unknown sources** back off in Family Link.
 
 **Updating:** install the newer APK the same way. It installs over the old one and keeps all data,

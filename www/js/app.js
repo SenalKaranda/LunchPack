@@ -5,7 +5,7 @@ import { LOVE, OKAY, NOPE, backupSet, detectEverydayItems, suggestDay, resolveDa
   passesLeft, weekSummary, shoppingList, pendingTastePrompts, foodCatalog } from './engine.js';
 import { loadState, saveState, defaultState, exportState, importState, PACK_CATEGORIES } from './store.js';
 import { buildReminders } from './reminders.js';
-import { remindersSupported, syncReminders, testNotification } from './notify.js';
+import { remindersSupported, syncReminders, testNotification, ensurePermission } from './notify.js';
 import { buildWidgetSnapshot, syncWidget, widgetSupported } from './widget.js';
 import { foodEmoji, passInfo as passInfoFor, lunchboxItems, schoolMeal } from './labels.js';
 import { sfx, confetti, setSoundEnabled } from './fx.js';
@@ -68,7 +68,7 @@ const ui = {
   loading: false,
   offline: false,
   menuError: null,
-  onboardStep: 0,
+  onboardStep: state.settings.schoolId ? 1 : 0, // resume after the school step if the app was closed mid-setup
   onboardSchool: null,
   onboardError: null,
   settingsMsg: {},
@@ -79,6 +79,10 @@ function menu() {
 }
 function backups() {
   return backupSet(menu(), state.settings.backupOverrides);
+}
+/** First-run setup still going (grown-up steps, then the kid's name). */
+function inSetup() {
+  return !state.settings.schoolId || !state.settings.setupDone;
 }
 
 function commit(mutate, { reschedule = true, rerender = true } = {}) {
@@ -136,7 +140,8 @@ function scheduleNativeSync() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     ui.widgetStatus = await syncWidget(buildWidgetSnapshot(state, menu(), now()));
-    if (!menu()) return;
+    // During setup the grown-up's reminder step asks for notification permission itself.
+    if (!menu() || !state.settings.setupDone) return;
     const list = buildReminders(state, menu(), now());
     const res = await syncReminders(list);
     ui.reminderStatus = res;
@@ -323,7 +328,7 @@ function lunchboxSummary(entry) {
 function renderTopbar() {
   const bar = document.getElementById('topbar');
   const s = state.settings;
-  if (!s.schoolId) {
+  if (inSetup()) {
     fill(bar, h('div', { class: 'hello' }, '🎒 LunchPack'));
     return;
   }
@@ -341,7 +346,7 @@ function renderTopbar() {
 
 function renderTabs() {
   const nav = document.getElementById('tabs');
-  if (!state.settings.schoolId) {
+  if (inSetup()) {
     nav.style.display = 'none';
     return;
   }
@@ -369,55 +374,112 @@ function renderTabs() {
  * ============================================================ */
 const AVATARS = ['🦖', '🦄', '🐱', '🐶', '🐼', '🦊', '🐸', '🐵', '🐙', '🦁', '🐧', '🐰', '🚀', '⚽', '🌈', '🤖'];
 
-function viewOnboarding() {
-  const step = ui.onboardStep;
-  const s = state.settings;
-  const dots = h('div', { class: 'steps', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => h('span', { class: i === step ? 'on' : '' })));
+/**
+ * First-run setup. Grown-up steps first (school, lunch rules, reminders), then ONE hand-over to the kid
+ * (hello, name + buddy, then straight into rating foods).
+ */
+function onboardSteps() {
+  // Reminders only exist in the Android app.
+  return remindersSupported() ? ['school', 'rules', 'reminders', 'hello', 'name'] : ['school', 'rules', 'hello', 'name'];
+}
 
-  if (step === 0) {
+function viewOnboarding() {
+  const steps = onboardSteps();
+  const step = Math.min(ui.onboardStep, steps.length - 1);
+  const id = steps[step];
+  const s = state.settings;
+  const grownUpSteps = steps.indexOf('hello');
+  const goStep = (i) => { sfx.tap(); ui.onboardStep = i; render(); window.scrollTo(0, 0); };
+  const next = () => goStep(step + 1);
+  const back = () => h('button', { class: 'linkbtn', onClick: () => { ui.onboardSchool = null; goStep(step - 1); } }, '← Back');
+  const dots = h('div', { class: 'steps', 'aria-hidden': 'true' }, steps.map((_, i) => h('span', { class: i === step ? 'on' : '' })));
+  const grownUpLabel = h('p', { class: 'center muted small grownup-step' }, `👋 Grown-up setup · step ${step + 1} of ${grownUpSteps}`);
+
+  if (id === 'school') {
+    const area = h('textarea', { class: 'input', 'aria-label': 'Backup text', placeholder: 'Paste a LunchPack backup here' });
+    return h('div', { class: 'onboard card stack-lg' },
+      grownUpLabel,
+      h('h1', { class: 'center' }, 'Grown-ups first'),
+      h('p', {}, `A quick setup for you: connect the school’s lunch menu, check the lunch rules${remindersSupported() ? ' and reminders' : ''}. Then hand the tablet to your kid.`),
+      schoolFinder({ onConnected: () => { ui.onboardStep = step + 1; } }),
+      h('details', { class: 'restore' },
+        h('summary', {}, 'Reinstalling? Restore a backup instead'),
+        h('div', { class: 'stack' }, area, h('button', { class: 'btn small ghost', onClick: () => restoreBackup(area.value) }, '♻️ Restore'))),
+      dots);
+  }
+
+  if (id === 'rules') {
+    return h('div', { class: 'onboard card stack-lg' },
+      grownUpLabel,
+      h('h1', { class: 'center' }, '🧠 How LunchPack decides'),
+      h('ul', { class: 'rules' },
+        h('li', {}, '😍 Your kid loves the day’s special → ', h('strong', {}, 'school lunch')),
+        h('li', {}, '🤢 They don’t like it → ', h('strong', {}, 'pack a lunchbox')),
+        h('li', {}, '🆕 New, or just OK → ', h('strong', {}, 'your kid decides'), ' (new foods come with a 🌟 try-it challenge)')),
+      passesSettings(),
+      h('p', { class: 'muted small' }, 'You can change all of this later in ⚙️ Grown-ups, along with the list of lunchbox foods you keep at home.'),
+      dots,
+      h('button', { class: 'btn big block', onClick: next }, 'Next →'),
+      back());
+  }
+
+  if (id === 'reminders') {
+    const finish = async (want) => {
+      let allowed = false;
+      if (want) allowed = await ensurePermission();
+      if (!allowed) {
+        // No permission (or no reminders wanted): switch them off so the kid is never asked later.
+        commit((st) => { st.settings.reminders = { ...st.settings.reminders, packEvening: false, weeklyNudge: false }; }, { rerender: false });
+        if (want) toast('Notifications are blocked. You can turn reminders on later in Grown-ups.');
+      }
+      next();
+    };
+    return h('div', { class: 'onboard card stack-lg' },
+      grownUpLabel,
+      h('h1', { class: 'center' }, '🔔 Reminders'),
+      h('p', {}, 'LunchPack can remind your kid the evening before a pack-lunch day, and once a week to plan. Android will ask you to allow notifications.'),
+      reminderSettings(),
+      dots,
+      h('button', { class: 'btn big block', onClick: () => finish(true) }, '🔔 Turn on reminders'),
+      h('div', { class: 'row wrap', style: { justifyContent: 'space-between' } },
+        back(),
+        h('button', { class: 'linkbtn', onClick: () => finish(false) }, 'No reminders for now')));
+  }
+
+  if (id === 'hello') {
     return h('div', { class: 'onboard card stack-lg center' },
+      h('div', { class: 'handoff' },
+        h('strong', {}, '✅ Grown-up setup done! Now hand the tablet to your kid.'),
+        widgetSupported() ? h('div', { class: 'small' }, 'Tip: add the “Today’s lunch” widget too (long-press the home screen → Widgets → LunchPack).') : null),
       h('div', { class: 'mascot', 'aria-hidden': 'true' }, '🎒'),
       h('h1', {}, 'Hi! I’m LunchPack.'),
       h('p', { class: 'muted' }, 'I help you decide: eat school lunch 🏫 or pack a lunchbox 🎒? You tell me which foods you like, and I’ll help plan your week!'),
       dots,
-      h('button', { class: 'btn big block', onClick: () => { sfx.tap(); ui.onboardStep = 1; render(); } }, 'Let’s go! →'));
+      h('button', { class: 'btn big block', onClick: next }, 'Let’s go! →'),
+      back());
   }
 
-  if (step === 1) {
-    const input = h('input', { class: 'input', id: 'kidname', value: s.kidName, placeholder: 'Your name', autocomplete: 'off', maxlength: '20' });
-    return h('div', { class: 'onboard card stack-lg' },
-      h('h1', { class: 'center' }, 'What’s your name?'),
-      input,
-      h('div', { class: 'label' }, 'Pick your buddy:'),
-      h('div', { class: 'avatar-grid' }, AVATARS.map((a) => h('button', {
-        class: 'avatar-opt', 'aria-pressed': String(s.avatar === a), 'aria-label': `Buddy ${a}`,
-        onClick: () => { sfx.tap(); commit((st) => { st.settings.kidName = input.value.trim(); st.settings.avatar = a; }, { reschedule: false }); },
-      }, a))),
-      dots,
-      h('button', { class: 'btn big block', onClick: () => {
-        commit((st) => { st.settings.kidName = input.value.trim(); }, { reschedule: false });
-        ui.onboardStep = 2;
-        sfx.tap();
-        render();
-      } }, 'Next →'));
-  }
-
-  // step 2: grown-up connects the school
+  // 'name': the kid's step, then straight into rating foods
+  const input = h('input', { class: 'input', id: 'kidname', value: s.kidName, placeholder: 'Your name', autocomplete: 'off', maxlength: '20' });
   return h('div', { class: 'onboard card stack-lg' },
-    h('h1', { class: 'center' }, '👋 Grown-up step'),
-    h('p', {}, 'Connect your school’s lunch menu from MealViewer.'),
-    schoolFinder({
-      onConnected: () => {
-        ui.tab = 'rate';
-        ui.rateFilter = 'new';
-        history.replaceState({ lp: 'tab' }, '', '#rate');
-        sfx.fanfare();
-        confetti();
-        setTimeout(() => toast('Now rate some foods! 😍 🙂 🤢'), 600);
-      },
-    }),
+    h('h1', { class: 'center' }, 'What’s your name?'),
+    input,
+    h('div', { class: 'label' }, 'Pick your buddy:'),
+    h('div', { class: 'avatar-grid' }, AVATARS.map((a) => h('button', {
+      class: 'avatar-opt', 'aria-pressed': String(s.avatar === a), 'aria-label': `Buddy ${a}`,
+      onClick: () => { sfx.tap(); commit((st) => { st.settings.kidName = input.value.trim(); st.settings.avatar = a; }, { reschedule: false }); },
+    }, a))),
     dots,
-    h('button', { class: 'linkbtn', onClick: () => { ui.onboardStep = 1; render(); } }, '← Back'));
+    h('button', { class: 'btn big block', onClick: () => {
+      ui.tab = 'rate';
+      ui.rateFilter = 'new';
+      history.replaceState({ lp: 'tab' }, '', '#rate');
+      commit((st) => { st.settings.kidName = input.value.trim(); st.settings.setupDone = true; });
+      sfx.fanfare();
+      confetti();
+      setTimeout(() => toast('Now rate some foods! 😍 🙂 🤢'), 600);
+    } }, 'Let’s rate foods! →'),
+    back());
 }
 
 function schoolFinder({ onConnected }) {
@@ -875,6 +937,72 @@ function toggle(checked, onChange, label) {
     h('span', { class: 'track' }));
 }
 
+/** Every-day foods + weekly passes (setup step and Grown-ups). */
+function passesSettings() {
+  const s = state.settings;
+  const m = menu();
+  const auto = detectEverydayItems(m);
+  const bk = backups();
+  const p = passInfo(bk);
+  const entrees = foodCatalog(m, bk).sort((a, b) => b.count - a.count);
+  return h('div', { class: 'stack' },
+    h('h2', {}, `${p.emoji} Every-day foods & passes`),
+    h('p', { class: 'muted small' }, 'Some foods are served almost every day (like cheese pizza). They don’t count as a reason to eat school lunch, unless your kid spends a pass. Turn foods on/off below.'),
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, 'Passes per week'), h('div', { class: 'muted small' }, '0 = never eat school lunch just for the every-day food')),
+      h('div', { class: 'stepper' },
+        h('button', { 'aria-label': 'Fewer passes', onClick: () => commit((st) => { st.settings.passLimit = Math.max(0, st.settings.passLimit - 1); }) }, '−'),
+        h('span', { class: 'val', 'aria-live': 'polite' }, String(s.passLimit)),
+        h('button', { 'aria-label': 'More passes', onClick: () => commit((st) => { st.settings.passLimit = Math.min(5, st.settings.passLimit + 1); }) }, '+'))),
+    ...entrees.filter((f, i) => ui.showAllFoods || bk.has(f.key) || auto.has(f.key) || i < 4).map((f) => h('div', { class: 'setting-row' },
+      foodPic(f, 'food-thumb'),
+      h('div', { class: 'grow' }, h('strong', {}, f.name), h('div', { class: 'muted small' }, `Served ${f.count}× in the loaded menu${auto.has(f.key) ? ' · auto-detected' : ''}`)),
+      toggle(bk.has(f.key), (on) => commit((st) => {
+        const o = { ...st.settings.backupOverrides };
+        if (on === auto.has(f.key)) delete o[f.key];
+        else o[f.key] = on;
+        st.settings.backupOverrides = o;
+      }), `${f.name} is an every-day food`))),
+    entrees.length > 4 ? h('button', { class: 'linkbtn', onClick: () => { ui.showAllFoods = !ui.showAllFoods; render(); } },
+      ui.showAllFoods ? 'Show fewer' : `Show all ${entrees.length} foods`) : null);
+}
+
+/** Reminder times + on/off switches (setup step and Grown-ups). */
+function reminderSettings() {
+  const r = state.settings.reminders;
+  const setR = (patch) => commit((st) => { st.settings.reminders = { ...st.settings.reminders, ...patch }; });
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  return h('div', { class: 'stack' },
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, 'Night before a pack day'), h('div', { class: 'muted small' }, '“Tomorrow is a pack-lunch day!” with the lunchbox list')),
+      h('input', { type: 'time', class: 'input', value: r.packTime, 'aria-label': 'Pack reminder time', onChange: (e) => setR({ packTime: e.target.value || '19:00' }) }),
+      toggle(r.packEvening, (on) => setR({ packEvening: on }), 'Pack-day reminders')),
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, 'Weekly planning time'), h('div', { class: 'muted small' }, '“Time to plan next week’s lunches!”')),
+      h('select', { class: 'input', style: { width: 'auto' }, 'aria-label': 'Planning day', onChange: (e) => setR({ nudgeDay: Number(e.target.value) }) },
+        DAYS.map((d, i) => h('option', { value: String(i), selected: Number(r.nudgeDay) === i }, d))),
+      h('input', { type: 'time', class: 'input', value: r.nudgeTime, 'aria-label': 'Planning reminder time', onChange: (e) => setR({ nudgeTime: e.target.value || '17:00' }) }),
+      toggle(r.weeklyNudge, (on) => setR({ weeklyNudge: on }), 'Weekly planning reminder')));
+}
+
+/** Replace everything with a pasted backup (setup screen and Grown-ups). */
+function restoreBackup(text) {
+  try {
+    const st = importState(text);
+    if (!confirm('Replace everything on this device with this backup?')) return;
+    state = st;
+    saveState(state);
+    setSoundEnabled(state.settings.sounds);
+    ui.onboardStep = state.settings.schoolId ? 1 : 0;
+    toast('Backup restored!');
+    refreshMenu({ force: true });
+    scheduleNativeSync();
+    render();
+  } catch (e) {
+    toast(e.message || 'That backup didn’t work.');
+  }
+}
+
 function viewGrownups() {
   const s = state.settings;
   const m = menu();
@@ -912,31 +1040,7 @@ function viewGrownups() {
       onClick: () => commit((st) => { st.settings.avatar = a; }, { reschedule: false }),
     }, a)))));
 
-  // Backup items + passes
-  const auto = detectEverydayItems(m);
-  const bk = backups();
-  const p = passInfo(bk);
-  const entrees = foodCatalog(m, bk).sort((a, b) => b.count - a.count);
-  add(out, h('div', { class: 'card stack' },
-    h('h2', {}, `${p.emoji} Every-day foods & passes`),
-    h('p', { class: 'muted small' }, 'Some foods are served almost every day (like cheese pizza). They don’t count as a reason to eat school lunch, unless your kid spends a pass. Turn foods on/off below.'),
-    h('div', { class: 'setting-row' },
-      h('div', { class: 'grow' }, h('strong', {}, 'Passes per week'), h('div', { class: 'muted small' }, '0 = never eat school lunch just for the every-day food')),
-      h('div', { class: 'stepper' },
-        h('button', { 'aria-label': 'Fewer passes', onClick: () => commit((st) => { st.settings.passLimit = Math.max(0, st.settings.passLimit - 1); }) }, '−'),
-        h('span', { class: 'val', 'aria-live': 'polite' }, String(s.passLimit)),
-        h('button', { 'aria-label': 'More passes', onClick: () => commit((st) => { st.settings.passLimit = Math.min(5, st.settings.passLimit + 1); }) }, '+'))),
-    ...entrees.filter((f, i) => ui.showAllFoods || bk.has(f.key) || auto.has(f.key) || i < 4).map((f) => h('div', { class: 'setting-row' },
-      foodPic(f, 'food-thumb'),
-      h('div', { class: 'grow' }, h('strong', {}, f.name), h('div', { class: 'muted small' }, `Served ${f.count}× in the loaded menu${auto.has(f.key) ? ' · auto-detected' : ''}`)),
-      toggle(bk.has(f.key), (on) => commit((st) => {
-        const o = { ...st.settings.backupOverrides };
-        if (on === auto.has(f.key)) delete o[f.key];
-        else o[f.key] = on;
-        st.settings.backupOverrides = o;
-      }), `${f.name} is an every-day food`))),
-    entrees.length > 4 ? h('button', { class: 'linkbtn', onClick: () => { ui.showAllFoods = !ui.showAllFoods; render(); } },
-      ui.showAllFoods ? 'Show fewer' : `Show all ${entrees.length} foods`) : null));
+  add(out, h('div', { class: 'card' }, passesSettings()));
 
   // Lunchbox list
   const newName = h('input', { class: 'input', placeholder: 'e.g. Turkey roll-ups', maxlength: '30', 'aria-label': 'New lunchbox item' });
@@ -962,23 +1066,11 @@ function viewGrownups() {
       } }, '+ Add'))));
 
   // Reminders
-  const r = s.reminders;
   const native = remindersSupported();
-  const setR = (patch) => commit((st) => { st.settings.reminders = { ...st.settings.reminders, ...patch }; });
-  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   add(out, h('div', { class: 'card stack' },
     h('h2', {}, '🔔 Reminders'),
     native ? null : h('p', { class: 'note' }, 'Reminders work in the Android app. In a web browser they’re turned off.'),
-    h('div', { class: 'setting-row' },
-      h('div', { class: 'grow' }, h('strong', {}, 'Night before a pack day'), h('div', { class: 'muted small' }, '“Tomorrow is a pack-lunch day!” with the lunchbox list')),
-      h('input', { type: 'time', class: 'input', value: r.packTime, 'aria-label': 'Pack reminder time', onChange: (e) => setR({ packTime: e.target.value || '19:00' }) }),
-      toggle(r.packEvening, (on) => setR({ packEvening: on }), 'Pack-day reminders')),
-    h('div', { class: 'setting-row' },
-      h('div', { class: 'grow' }, h('strong', {}, 'Weekly planning time'), h('div', { class: 'muted small' }, '“Time to plan next week’s lunches!”')),
-      h('select', { class: 'input', style: { width: 'auto' }, 'aria-label': 'Planning day', onChange: (e) => setR({ nudgeDay: Number(e.target.value) }) },
-        DAYS.map((d, i) => h('option', { value: String(i), selected: Number(r.nudgeDay) === i }, d))),
-      h('input', { type: 'time', class: 'input', value: r.nudgeTime, 'aria-label': 'Planning reminder time', onChange: (e) => setR({ nudgeTime: e.target.value || '17:00' }) }),
-      toggle(r.weeklyNudge, (on) => setR({ weeklyNudge: on }), 'Weekly planning reminder')),
+    reminderSettings(),
     native ? h('div', { class: 'row wrap' },
       h('button', { class: 'btn small ghost', onClick: async () => {
         const res = await testNotification();
@@ -1011,21 +1103,7 @@ function viewGrownups() {
         area.value = text;
         try { await navigator.clipboard.writeText(text); toast('Backup copied 📋'); } catch { toast('Backup is in the box below. Select and copy it.'); }
       } }, '📋 Copy backup'),
-      h('button', { class: 'btn small ghost', onClick: () => {
-        try {
-          const st = importState(area.value);
-          if (!confirm('Replace everything on this device with this backup?')) return;
-          state = st;
-          saveState(state);
-          setSoundEnabled(state.settings.sounds);
-          toast('Backup restored!');
-          refreshMenu({ force: true });
-          scheduleNativeSync();
-          render();
-        } catch (e) {
-          toast(e.message || 'That backup didn’t work.');
-        }
-      } }, '♻️ Restore')),
+      h('button', { class: 'btn small ghost', onClick: () => restoreBackup(area.value) }, '♻️ Restore')),
     area));
 
   add(out, h('div', { class: 'card stack' },
@@ -1170,7 +1248,7 @@ function render() {
   renderTopbar();
   renderTabs();
   let view;
-  if (!state.settings.schoolId) view = viewOnboarding();
+  if (inSetup()) view = viewOnboarding();
   else {
     view = ({ today: viewToday, plan: viewPlan, rate: viewRate, box: viewBox, grownups: viewGrownups }[ui.tab] || viewToday)();
   }

@@ -36,6 +36,7 @@ export function defaultState() {
     settings: {
       schoolId: '',
       schoolName: '',
+      setupDone: false, // grown-up setup + kid's name finished
       kidName: '',
       avatar: '🦖',
       passLimit: 2,
@@ -66,6 +67,8 @@ function merge(base, saved) {
   const out = { ...base, ...saved };
   out.settings = { ...base.settings, ...(saved.settings || {}) };
   out.settings.reminders = { ...base.settings.reminders, ...(saved.settings?.reminders || {}) };
+  // Saved before setupDone existed: a connected school means setup was finished.
+  if (saved.settings?.setupDone === undefined) out.settings.setupDone = !!out.settings.schoolId;
   return out;
 }
 

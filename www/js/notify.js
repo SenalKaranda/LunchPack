@@ -50,7 +50,8 @@ export async function syncReminders(list) {
   const ln = plugin();
   if (!ln) return { ok: false, reason: 'web' };
   try {
-    if (!(await ensurePermission())) return { ok: false, reason: 'denied' };
+    // Nothing to schedule (e.g. reminders turned off): clear old ones without asking for permission.
+    if (list.length && !(await ensurePermission())) return { ok: false, reason: 'denied' };
     await ensureChannel(ln);
     const pending = await ln.getPending();
     if (pending?.notifications?.length) {

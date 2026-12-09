@@ -57,3 +57,13 @@ test('on Android: denied permission schedules nothing', async () => {
   assert.deepEqual(await syncReminders([{ id: 1, at: new Date(), title: 'T', body: 'B' }]), { ok: false, reason: 'denied' });
   assert.ok(!calls.some((c) => c[0] === 'schedule'));
 });
+
+test('nothing to schedule (reminders off): clears old ones without asking for permission', async () => {
+  installFakeNative();
+  perm = 'prompt';
+  const { syncReminders } = await import(`../www/js/notify.js?native3`);
+  const res = await syncReminders([]);
+  assert.deepEqual(res, { ok: true, count: 0 });
+  assert.ok(!calls.some(([c]) => c === 'checkPermissions' || c === 'requestPermissions'));
+  assert.ok(calls.some(([c]) => c === 'cancel'));
+});
