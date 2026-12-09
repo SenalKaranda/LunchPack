@@ -6,6 +6,20 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
-    "serve": "node scripts/serve.js"
+    "serve": "node scripts/serve.js",
+    "vendor": "node scripts/vendor.js",
+    "android:sync": "node scripts/vendor.js && npx cap sync android",
+    "android:build": "npm run android:sync && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

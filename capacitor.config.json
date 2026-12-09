@@ -1,0 +1,20 @@
+{
+  "appId": "io.github.senalkaranda.lunchpack",
+  "appName": "LunchPack",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FFF4E6"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lunchpack",
+      "iconColor": "#7C5CFF"
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

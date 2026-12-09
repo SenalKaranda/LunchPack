@@ -4,10 +4,18 @@
 const CHANNEL_ID = 'lunchpack-reminders';
 const SMALL_ICON = 'ic_stat_lunchpack';
 
+let localNotifications = null;
+
 function plugin() {
-  const cap = globalThis.Capacitor;
+  // capacitorExports comes from www/vendor/capacitor.js (Capacitor's standalone runtime).
+  const cx = globalThis.capacitorExports;
+  const cap = cx?.Capacitor || globalThis.Capacitor;
   if (!cap?.isNativePlatform?.()) return null;
-  return cap.Plugins?.LocalNotifications || null;
+  if (!localNotifications) {
+    const register = cx?.registerPlugin || cap.registerPlugin;
+    localNotifications = register ? register('LocalNotifications') : cap.Plugins?.LocalNotifications || null;
+  }
+  return localNotifications;
 }
 
 export function remindersSupported() {
@@ -67,6 +75,9 @@ export async function syncReminders(list) {
           largeBody: r.body,
           channelId: CHANNEL_ID,
           smallIcon: SMALL_ICON,
+          // Inexact is fine for "around 7pm" and never sends the kid to Android's
+          // "Alarms & reminders" settings screen (exact alarms are denied by default on Android 14+).
+          isExactNotification: false,
           schedule: { at: r.at, allowWhileIdle: true },
         })),
       });
@@ -89,6 +100,7 @@ export async function testNotification() {
       body: 'Reminders are working!',
       channelId: CHANNEL_ID,
       smallIcon: SMALL_ICON,
+      isExactNotification: false,
       schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true },
     }],
   });
