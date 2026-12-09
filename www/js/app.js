@@ -6,6 +6,8 @@ import { LOVE, OKAY, NOPE, backupSet, detectEverydayItems, suggestDay, resolveDa
 import { loadState, saveState, defaultState, exportState, importState, PACK_CATEGORIES } from './store.js';
 import { buildReminders } from './reminders.js';
 import { remindersSupported, syncReminders, testNotification } from './notify.js';
+import { buildWidgetSnapshot, syncWidget, widgetSupported } from './widget.js';
+import { foodEmoji, passInfo as passInfoFor, lunchboxItems, schoolMeal } from './labels.js';
 import { sfx, confetti, setSoundEnabled } from './fx.js';
 
 /* ============================================================
@@ -82,7 +84,7 @@ function backups() {
 function commit(mutate, { reschedule = true, rerender = true } = {}) {
   mutate(state);
   saveState(state);
-  if (reschedule) scheduleReminderSync();
+  if (reschedule) scheduleNativeSync();
   if (rerender) render();
 }
 
@@ -126,13 +128,14 @@ async function refreshMenu({ force = false } = {}) {
 }
 
 /* ============================================================
- * Reminders
+ * Native sync: reminders + home-screen widget (Android app only)
  * ============================================================ */
 let syncTimer = null;
-function scheduleReminderSync() {
-  if (!remindersSupported()) return;
+function scheduleNativeSync() {
+  if (!remindersSupported() && !widgetSupported()) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
+    ui.widgetStatus = await syncWidget(buildWidgetSnapshot(state, menu(), now()));
     if (!menu()) return;
     const list = buildReminders(state, menu(), now());
     const res = await syncReminders(list);
@@ -143,18 +146,6 @@ function scheduleReminderSync() {
 /* ============================================================
  * Food visuals
  * ============================================================ */
-const FOOD_EMOJI = [
-  [/pizza/, '🍕'], [/taco/, '🌮'], [/burrito|wrap/, '🌯'], [/quesadilla/, '🫓'], [/corn dog|hot dog/, '🌭'],
-  [/burger|cheeseburger/, '🍔'], [/nugget|tender|chicken|smacker/, '🍗'], [/fish|pollock/, '🐟'],
-  [/spaghetti|pasta|mac/, '🍝'], [/salad/, '🥗'], [/peanut|pb&j|jelly/, '🥜'], [/sandwich|sub|deli|bun/, '🥪'],
-  [/cheese/, '🧀'], [/turkey|holiday/, '🦃'], [/rib|bbq|pork/, '🍖'], [/soup|chili/, '🍲'], [/egg/, '🍳'],
-  [/pancake|waffle|french toast/, '🥞'], [/rice/, '🍚'], [/potato|fries/, '🍟'],
-];
-function foodEmoji(name) {
-  const n = String(name || '').toLowerCase();
-  for (const [re, e] of FOOD_EMOJI) if (re.test(n)) return e;
-  return '🍽️';
-}
 function foodPic(food, cls = 'food-img') {
   const emojiCls = cls === 'food-thumb' ? 'food-thumb food-emoji' : 'food-emoji';
   const fallback = () => h('div', { class: emojiCls, 'aria-hidden': 'true' }, foodEmoji(food.name));
@@ -167,12 +158,7 @@ const FACE = { [LOVE]: '😍', [OKAY]: '🙂', [NOPE]: '🤢' };
 const FACE_LABEL = { [LOVE]: 'Love it', [OKAY]: 'It’s OK', [NOPE]: 'No thanks' };
 
 function passInfo(bk = backups()) {
-  const pizza = [...bk].some((k) => /pizza/.test(k));
-  return pizza ? { emoji: '🍕', name: 'pizza pass', Name: 'Pizza pass' } : { emoji: '🎟️', name: 'backup pass', Name: 'Backup pass' };
-}
-
-function packItemsById() {
-  return new Map(state.packItems.map((p) => [p.id, p]));
+  return passInfoFor(bk);
 }
 
 /* ============================================================
@@ -233,6 +219,13 @@ window.addEventListener('popstate', () => {
   ui.tab = TABS.some((t) => t.id === tab) ? tab : 'today';
   render();
 });
+
+// MainActivity calls this when the home-screen widget is tapped while the app is already open.
+// Leave an open pop-up alone (the kid was in the middle of something).
+window.lunchpackOpenTab = (tab) => {
+  if (ui.modal || !TABS.some((t) => t.id === tab)) return;
+  go(tab);
+};
 
 /* ============================================================
  * Actions
@@ -321,8 +314,7 @@ function sayFor(day) {
 }
 
 function lunchboxSummary(entry) {
-  const map = packItemsById();
-  return (entry?.pack || []).map((id) => map.get(id)).filter(Boolean);
+  return lunchboxItems(entry, state.packItems);
 }
 
 /* ============================================================
@@ -529,7 +521,7 @@ function heroCard(date, { big = true } = {}) {
       h('div', { style: { marginTop: '14px' } }, h('button', { class: 'btn yellow block', onClick: () => { ui.weekOffset = null; planWeekFor(date); go('plan'); } }, 'Choose now →')));
   }
   if (res.choice === 'school') {
-    const eat = sug.loved?.[0] || (res.viaPass ? sug.backupOption : null) || sug.fresh?.[0] || sug.okay?.[0] || sug.star || day.entrees[0];
+    const eat = schoolMeal(res, day);
     return h('div', { class: 'card day-hero school' }, whenLine,
       h('div', { class: 'verdict' }, '🏫 School lunch'),
       h('div', { class: 'hero-food' }, foodPic(eat, 'food-thumb'),
@@ -995,6 +987,14 @@ function viewGrownups() {
       ui.reminderStatus ? h('span', { class: 'muted small' }, ui.reminderStatus.ok ? `${ui.reminderStatus.count} reminder${ui.reminderStatus.count === 1 ? '' : 's'} scheduled` : `Not scheduled (${ui.reminderStatus.reason})`) : null) : null,
     h('p', { class: 'muted small' }, 'Reminders are set up from the current plan whenever LunchPack is opened or changed.')));
 
+  // Home-screen widget (Android app only)
+  if (widgetSupported()) {
+    add(out, h('div', { class: 'card stack' },
+      h('h2', {}, '🏠 Home-screen widget'),
+      h('p', {}, 'Show today’s lunch right on the home screen: long-press an empty spot on the home screen, tap ', h('strong', {}, 'Widgets'), ', find ', h('strong', {}, 'LunchPack'), ' and drag ', h('strong', {}, 'Today’s lunch'), ' onto the screen.'),
+      h('p', { class: 'muted small' }, 'After 3pm it shows tomorrow; on weekends, Monday. It updates whenever LunchPack is opened or changed. Tap it to open LunchPack.')));
+  }
+
   // Sounds
   add(out, h('div', { class: 'card' }, h('div', { class: 'setting-row' },
     h('div', { class: 'grow' }, h('strong', {}, '🔊 Sounds')),
@@ -1020,7 +1020,7 @@ function viewGrownups() {
           setSoundEnabled(state.settings.sounds);
           toast('Backup restored!');
           refreshMenu({ force: true });
-          scheduleReminderSync();
+          scheduleNativeSync();
           render();
         } catch (e) {
           toast(e.message || 'That backup didn’t work.');
@@ -1133,8 +1133,7 @@ function revealOverlay(monday) {
     let back;
     if (d.suggestion.status === 'noschool') back = h('div', { class: 'side back noschool' }, h('div', { class: 'dn' }, shortDayName(d.date)), h('div', { class: 'big' }, '🎉'), h('div', { class: 'what' }, 'No school'));
     else if (d.choice === 'school') {
-      const s = d.suggestion;
-      const food = s.loved?.[0] || (d.viaPass ? s.backupOption : null) || s.fresh?.[0] || s.okay?.[0] || s.star;
+      const food = schoolMeal(d, menu()?.days?.[d.date]);
       back = h('div', { class: 'side back school' }, h('div', { class: 'dn' }, shortDayName(d.date)), h('div', { class: 'big' }, foodEmoji(food?.name)), h('div', { class: 'what' }, food?.name || 'School lunch'));
     } else {
       const items = lunchboxSummary(d.entry);
@@ -1192,11 +1191,11 @@ function boot() {
   }
   render();
   refreshMenu();
-  scheduleReminderSync();
+  scheduleNativeSync();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       refreshMenu();
-      scheduleReminderSync();
+      scheduleNativeSync();
       render();
     }
   });

@@ -1,22 +1,12 @@
 // Bridge to Android notifications via Capacitor's LocalNotifications plugin.
 // In a normal browser this quietly does nothing (web apps can't reliably schedule reminders).
 
+import { nativePlugin } from './native.js';
+
 const CHANNEL_ID = 'lunchpack-reminders';
 const SMALL_ICON = 'ic_stat_lunchpack';
 
-let localNotifications = null;
-
-function plugin() {
-  // capacitorExports comes from www/vendor/capacitor.js (Capacitor's standalone runtime).
-  const cx = globalThis.capacitorExports;
-  const cap = cx?.Capacitor || globalThis.Capacitor;
-  if (!cap?.isNativePlatform?.()) return null;
-  if (!localNotifications) {
-    const register = cx?.registerPlugin || cap.registerPlugin;
-    localNotifications = register ? register('LocalNotifications') : cap.Plugins?.LocalNotifications || null;
-  }
-  return localNotifications;
-}
+const plugin = () => nativePlugin('LocalNotifications');
 
 export function remindersSupported() {
   return !!plugin();

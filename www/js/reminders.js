@@ -3,6 +3,7 @@
 
 import { toKey, addDaysKey, atTime, weekKeyOf, fromKey } from './dates.js';
 import { suggestDay, resolveDay, backupSet, weekSummary } from './engine.js';
+import { lunchboxText } from './labels.js';
 
 const ID_PACK = 100000; // + yyyymmdd offset
 const ID_NUDGE = 200000;
@@ -10,12 +11,6 @@ const ID_NUDGE = 200000;
 function dateNum(key) {
   // 2026-12-07 -> 261207 (fits comfortably in a 32-bit int)
   return Number(key.slice(2).replace(/-/g, ''));
-}
-
-function lunchboxText(entry, packItems) {
-  const byId = new Map((packItems || []).map((p) => [p.id, p]));
-  const names = (entry?.pack || []).map((id) => byId.get(id)).filter(Boolean).map((p) => `${p.emoji} ${p.name}`);
-  return names.length ? names.join(', ') : null;
 }
 
 /**

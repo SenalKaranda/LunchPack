@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget: colours match www/css/app.css. -->
+<resources>
+    <color name="lp_ink">#2A1F3D</color>
+    <color name="lp_muted">#6B5E80</color>
+    <color name="lp_school">#12A594</color>
+    <color name="lp_school_dark">#0B7A6D</color>
+    <color name="lp_school_soft">#DDF6F1</color>
+    <color name="lp_pack">#F2711C</color>
+    <color name="lp_pack_dark">#BC5310</color>
+    <color name="lp_pack_soft">#FFE9D9</color>
+    <color name="lp_decide">#FFC531</color>
+    <color name="lp_decide_dark">#8A6500</color>
+    <color name="lp_decide_soft">#FFF5D1</color>
+    <color name="lp_purple">#7C5CFF</color>
+    <color name="lp_purple_dark">#5B3FD9</color>
+    <color name="lp_purple_soft">#EEE9FF</color>
+    <color name="lp_line">#EADFD0</color>
+
+    <dimen name="widget_radius">20dp</dimen>
+    <dimen name="widget_padding">12dp</dimen>
+
+    <string name="widget_today_label">Today’s lunch</string>
+    <string name="widget_today_description">School lunch or pack lunch? See today’s answer at a glance.</string>
+</resources>

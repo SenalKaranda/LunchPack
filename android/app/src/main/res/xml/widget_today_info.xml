@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "Today's lunch" widget. Default size 3x2 cells, resizable down to 2x2.
+  updatePeriodMillis (1 hour) is only a safety net: the widget also redraws at 3pm and midnight
+  (TodayLunchWidget.scheduleNextChange) and whenever the app changes something.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_today_description"
+    android:initialLayout="@layout/widget_today"
+    android:minHeight="110dp"
+    android:minResizeHeight="100dp"
+    android:minResizeWidth="110dp"
+    android:minWidth="180dp"
+    android:previewLayout="@layout/widget_today_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="3"
+    android:updatePeriodMillis="3600000"
+    android:widgetCategory="home_screen" />

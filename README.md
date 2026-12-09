@@ -3,10 +3,11 @@
 School lunch or packed lunch? LunchPack pulls your school's menu from **MealViewer**, lets your kid rate
 each food 😍 🙂 🤢, and plans the week with them: loved specials → school lunch, disliked → lunchbox,
 "okay" or brand-new foods → the kid decides. Pack days get a lunchbox picker and a shopping list,
-and the Android app sends reminders.
+and the Android app sends reminders and has a home-screen widget.
 
 - **Kid-first UI:** big pictures, emoji faces, a week "reveal" with confetti and sounds, and a 🌟 try-it challenge for new foods.
 - **Every-day foods:** foods served almost daily (like cheese pizza) are auto-detected. They only make a day a school-lunch day if your kid spends one of a limited number of weekly 🍕 passes.
+- **Home-screen widget (Android):** "Today · School lunch: Beef Soft Taco 🌮" right on the home screen, in the app's colours.
 - **Private by design:** no accounts, no server. The school is entered in the app and stored on the device, never in this repo. The only network traffic is fetching the menu (and food photos) from MealViewer.
 
 > MealViewer's menu data is public but **unofficial**: LunchPack isn't made by MealViewer or your school,
@@ -88,6 +89,27 @@ Without the secrets, CI still builds a *debug* APK, which cannot update a releas
 Auto choices can always be changed. After a *Try it!* day, the app asks "How was it?" and counts it as a brave-taster ⭐.
 Grown-ups can adjust which foods count as "every day" and how many passes there are per week (0–5).
 
+## Home-screen widget
+
+Add it: long-press an empty spot on the home screen → **Widgets** → **LunchPack** → drag **Today's lunch** onto the screen.
+It resizes from 2×2 up; text and layout adapt to the size.
+
+What it shows: today's answer (school lunch with the food, pack lunch with the lunchbox, "Time to choose!", or no school).
+After 3pm it shows tomorrow; on Fridays after 3pm and at weekends, Monday. Tapping it opens LunchPack on Today.
+
+How it stays current:
+
+- The widget never fetches anything. Each time LunchPack is opened or changed, the app hands it the next ~6 weeks of answers
+  (`www/js/widget.js` → `LunchWidgetPlugin` → `TodayLunchWidget`).
+- It redraws itself at 3pm and midnight with an alarm that never wakes the tablet: if the tablet is asleep then, the widget updates
+  shortly after it wakes. An hourly refresh is the backup.
+- Changes made in the app show up on the widget straight away. If the app isn't opened for about 6 weeks, the widget runs out of
+  menu and says "No menu yet · Open LunchPack to check".
+
+Tested: the day-picking rules and size steps have unit tests (`android/app/src/test`); every state was rendered at phone and tablet
+sizes during development (Robolectric) to check nothing is cut off. It has not yet been checked on every launcher; if a size looks
+wrong on yours, resize the widget.
+
 ## Development
 
 Requirements: Node 24+. For Android: JDK 21 and the Android SDK.
@@ -116,6 +138,12 @@ npm run android:sync
 cd android && ./gradlew assembleRelease
 ```
 
+Widget unit tests (Java):
+
+```bash
+cd android && ./gradlew testDebugUnitTest
+```
+
 For a locally signed build, create `android/keystore.properties` (git-ignored):
 
 ```properties
@@ -133,10 +161,16 @@ www/                 the app (no bundler)
   js/engine.js       decision logic: suggestions, passes, week summary (pure)
   js/reminders.js    which notifications to schedule (pure)
   js/notify.js       Android notifications via Capacitor LocalNotifications
+  js/widget.js       home-screen widget snapshot (pure) + hand-off to Android
+  js/labels.js       words/emoji shared by the screens, reminders and widget
+  js/native.js       finds Capacitor plugins (null in a browser)
   js/store.js        on-device state, backup/restore
   js/app.js          UI
   vendor/capacitor.js  Capacitor runtime (npm run vendor)
 android/             Capacitor Android project
+  app/src/main/java/.../TodayLunchWidget.java   the widget (RemoteViews)
+  app/src/main/java/.../LunchWidgetData.java    which day to show (plain Java, unit-tested)
+  app/src/main/java/.../LunchWidgetPlugin.java  JS -> widget hand-off
 test/                node:test unit tests + anonymized real menu fixture
 ```
 
