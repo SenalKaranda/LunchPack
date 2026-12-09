@@ -7,14 +7,27 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Release signing. Every LunchPack build must be signed with the SAME key, or Android refuses
+// to install an update over the old app (and uninstalling wipes the kid's ratings and plans).
+// Values come from environment variables (CI) or android/keystore.properties (local, git-ignored).
+def signingProps = new Properties()
+def signingPropsFile = rootProject.file('keystore.properties')
+if (signingPropsFile.exists()) {
+    signingPropsFile.withInputStream { signingProps.load(it) }
+}
+def signingValue = { String envName, String propName -> System.getenv(envName) ?: signingProps.getProperty(propName) }
+def releaseStoreFile = signingValue('LUNCHPACK_KEYSTORE_FILE', 'storeFile')
+def hasReleaseSigning = releaseStoreFile != null && file(releaseStoreFile).exists()
+
 android {
     namespace = "io.github.senalkaranda.lunchpack"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "io.github.senalkaranda.lunchpack"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // CI passes an increasing build number so each APK can update the previous one.
+        versionCode((System.getenv('LUNCHPACK_VERSION_CODE') ?: '1') as Integer)
+        versionName "1.0." + (System.getenv('LUNCHPACK_VERSION_CODE') ?: '1')
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,10 +35,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword signingValue('LUNCHPACK_KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias signingValue('LUNCHPACK_KEY_ALIAS', 'keyAlias')
+                keyPassword signingValue('LUNCHPACK_KEY_PASSWORD', 'keyPassword')
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // The app is tiny; skipping R8 avoids any risk of stripping Capacitor plugin classes.
+            minifyEnabled false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

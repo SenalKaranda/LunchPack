@@ -1,0 +1,81 @@
+name: Test & build Android APK
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed only to publish GitHub Releases on v* tags
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  apk:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.LUNCHPACK_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - name: Copy web app into the Android project
+        run: npm run android:sync
+
+      - name: Restore signing key
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.LUNCHPACK_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/lunchpack-release.jks"
+
+      - name: Build signed release APK
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        env:
+          LUNCHPACK_KEYSTORE_FILE: ${{ runner.temp }}/lunchpack-release.jks
+          LUNCHPACK_KEYSTORE_PASSWORD: ${{ secrets.LUNCHPACK_KEYSTORE_PASSWORD }}
+          LUNCHPACK_KEY_ALIAS: ${{ secrets.LUNCHPACK_KEY_ALIAS }}
+          LUNCHPACK_KEY_PASSWORD: ${{ secrets.LUNCHPACK_KEY_PASSWORD }}
+        run: |
+          export LUNCHPACK_VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/LunchPack.apk"
+
+      - name: Build debug APK (no signing key configured)
+        if: env.HAS_KEYSTORE != 'true'
+        working-directory: android
+        run: |
+          echo "::warning::No LUNCHPACK_KEYSTORE_BASE64 secret: building a DEBUG apk. It cannot update an app signed with your release key. See README > Signing."
+          export LUNCHPACK_VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/LunchPack-debug.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LunchPack-apk
+          path: ${{ runner.temp }}/LunchPack*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v') && env.HAS_KEYSTORE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/LunchPack.apk" --title "LunchPack $GITHUB_REF_NAME" --notes "Install on Android: see README > Install on the tablet."
