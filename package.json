@@ -1,0 +1,11 @@
+{
+  "name": "lunchpack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan school lunch vs. packed lunch with your kid, using the school's MealViewer menu.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "node scripts/serve.js"
+  }
+}

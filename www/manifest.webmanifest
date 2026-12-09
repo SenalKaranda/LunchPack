@@ -1,0 +1,12 @@
+{
+  "name": "LunchPack",
+  "short_name": "LunchPack",
+  "description": "School lunch or packed lunch? Plan it together.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF4E6",
+  "theme_color": "#FFF4E6",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

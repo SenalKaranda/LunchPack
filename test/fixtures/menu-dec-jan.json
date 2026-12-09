@@ -1,0 +1,4257 @@
+{
+ "physicalLocation": {
+  "name": "Sample Elementary School",
+  "physicalLocationLookup": "SampleElementarySchool",
+  "schoolSettings": {
+   "schoolLogo": "0/0/logo.png"
+  }
+ },
+ "menuSchedules": [
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-01T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779488,
+           "item_Name": "Bean & Cheese Burrito with Mild Salsa",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img4.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-02T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779508,
+           "item_Name": "Breakfast Pizza",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "Savority turkey sausage & mozzarella cheese on top of whole grain crust.",
+           "imageFileName": "0/img8.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780708,
+           "item_Name": "RibQue Sandwich",
+           "item_Name_Line_2": "Serving size 1 sandwich",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Rib shaped pork patty.",
+           "imageFileName": "0/img9.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780160,
+           "item_Name": "Spinach",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img10.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-03T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775227,
+           "item_Name": "Hot Dog on Whole Wheat Bun",
+           "item_Name_Line_2": "Serving size 1 Hot Dog",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "An American favorite. (No Pork)",
+           "imageFileName": "0/img13.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-04T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779949,
+           "item_Name": "Chicken Biscuit ",
+           "item_Name_Line_2": "Serving size 1 sandwich",
+           "item_Type": "Breakfast Entrée",
+           "description": "Delicious chicken patty on fluffy biscuit",
+           "imageFileName": "0/img16.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780912,
+           "item_Name": "Stuffed Crust Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "One of the student's favorites! ",
+           "imageFileName": "0/img17.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780015,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img19.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-05T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-06T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-07T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779518,
+           "item_Name": "Cereal Variety ",
+           "item_Name_Line_2": "Serving size 1 ",
+           "item_Type": "Breakfast Entrée",
+           "description": "",
+           "imageFileName": "0/img21.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 991423,
+           "item_Name": "Popcorn Chicken Smackers",
+           "item_Name_Line_2": "w/ Dinner Roll",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Whole Grain breaded popcorn chicken. ",
+           "imageFileName": "0/img22.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780036,
+           "item_Name": "Green Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img23.png"
+          },
+          {
+           "item_Id": 780716,
+           "item_Name": "Sweet Potatoes",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img24.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-08T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780776,
+           "item_Name": "Deli Sandwich on Bun",
+           "item_Name_Line_2": "Serving size 1 wrap",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Deli wrap serving on a WG Bun",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-09T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779496,
+           "item_Name": "Beef Soft Taco with Shredded Cheese",
+           "item_Name_Line_2": "Serving size 1 taco",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img25.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-10T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779524,
+           "item_Name": "Cheese Bites w/ Marinara Sauce",
+           "item_Name_Line_2": "Serving size 4 portions",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Fresh baked cheesy mozzarella bites",
+           "imageFileName": "0/img26.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779924,
+           "item_Name": "Broccoli Florets",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img27.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-11T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780558,
+           "item_Name": "Egg Biscuit",
+           "item_Name_Line_2": "Serving size 1 biscuit",
+           "item_Type": "Breakfast Entrée",
+           "description": "Lightly browned scrambled egg served on a fluffy biscuit.",
+           "imageFileName": "0/img28.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780012,
+           "item_Name": "Fish Treasures with Dinner Roll",
+           "item_Name_Line_2": "Serving size 4 nuggets",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Whole grain breaded pollock sea wonders served with whole wheat bun",
+           "imageFileName": "0/img29.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780959,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img30.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-12T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-13T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-14T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779518,
+           "item_Name": "Cereal Variety ",
+           "item_Name_Line_2": "Serving size 1 ",
+           "item_Type": "Breakfast Entrée",
+           "description": "",
+           "imageFileName": "0/img21.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779559,
+           "item_Name": "Chicken Tenders with Dinner Roll",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Juicy and delicious chicken tenders served with a WG roll.",
+           "imageFileName": "0/img31.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780036,
+           "item_Name": "Green Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img23.png"
+          },
+          {
+           "item_Id": 780716,
+           "item_Name": "Sweet Potatoes",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img24.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-15T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779944,
+           "item_Name": "Cheeseburger",
+           "item_Name_Line_2": "Serving size 1 burger",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Charbroiled hamburger patty topped with an american cheese slice on a whole wheat bun",
+           "imageFileName": "0/img32.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-16T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 945901,
+           "item_Name": "Holiday Meal",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779752,
+           "item_Name": "Sliced Turkey Breast",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img33.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779469,
+           "item_Name": "Dinner Roll",
+           "item_Name_Line_2": "Serving size 1 bread",
+           "item_Type": "Bread / Rolls / Starch",
+           "description": "WG bread is fluffy and delicious.",
+           "imageFileName": "0/img34.png"
+          },
+          {
+           "item_Id": 779789,
+           "item_Name": "Turkey Gravy",
+           "item_Name_Line_2": "",
+           "item_Type": "Vegetables",
+           "description": "Flavorful turkey gravy ",
+           "imageFileName": "0/img35.png"
+          },
+          {
+           "item_Id": 779827,
+           "item_Name": "Mashed Potatoes",
+           "item_Name_Line_2": "& Gravy",
+           "item_Type": "Vegetables",
+           "description": "Classic mashed potato",
+           "imageFileName": "0/img36.png"
+          },
+          {
+           "item_Id": 780036,
+           "item_Name": "Green Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img23.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          },
+          {
+           "item_Id": 942974,
+           "item_Name": "No Chef Salads",
+           "item_Name_Line_2": "",
+           "item_Type": "ANNOUNCEMENT",
+           "description": "",
+           "imageFileName": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-17T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779975,
+           "item_Name": "Corn Dog Nuggets",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "A menu favorite! Bite size corn dogs nuggets made to satisfy your afternoon cravings.",
+           "imageFileName": "0/img37.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-18T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-19T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-20T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-21T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-22T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-23T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-24T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-25T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-26T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-27T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-28T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-29T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-30T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2026-12-31T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019496,
+           "item_Name": "Winter Break: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-01T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775373,
+           "item_Name": "Winter Break!",
+           "item_Name_Line_2": "No School - enjoy your break!",
+           "item_Type": "ANNOUNCEMENT",
+           "description": "",
+           "imageFileName": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775373,
+           "item_Name": "Winter Break!",
+           "item_Name_Line_2": "No School - enjoy your break!",
+           "item_Type": "ANNOUNCEMENT",
+           "description": "",
+           "imageFileName": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-02T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-03T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-04T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775373,
+           "item_Name": "Winter Break!",
+           "item_Name_Line_2": "No School - enjoy your break!",
+           "item_Type": "ANNOUNCEMENT",
+           "description": "",
+           "imageFileName": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780096,
+           "item_Name": "Staff Work Day - No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-05T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780776,
+           "item_Name": "Deli Sandwich on Bun",
+           "item_Name_Line_2": "Serving size 1 wrap",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Deli wrap serving on a WG Bun",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-06T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779508,
+           "item_Name": "Breakfast Pizza",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "Savority turkey sausage & mozzarella cheese on top of whole grain crust.",
+           "imageFileName": "0/img8.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779496,
+           "item_Name": "Beef Soft Taco with Shredded Cheese",
+           "item_Name_Line_2": "Serving size 1 taco",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img25.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-07T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779524,
+           "item_Name": "Cheese Bites w/ Marinara Sauce",
+           "item_Name_Line_2": "Serving size 4 portions",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Fresh baked cheesy mozzarella bites",
+           "imageFileName": "0/img26.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779924,
+           "item_Name": "Broccoli Florets",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img27.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-08T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779949,
+           "item_Name": "Chicken Biscuit ",
+           "item_Name_Line_2": "Serving size 1 sandwich",
+           "item_Type": "Breakfast Entrée",
+           "description": "Delicious chicken patty on fluffy biscuit",
+           "imageFileName": "0/img16.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780012,
+           "item_Name": "Fish Treasures with Dinner Roll",
+           "item_Name_Line_2": "Serving size 4 nuggets",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Whole grain breaded pollock sea wonders served with whole wheat bun",
+           "imageFileName": "0/img29.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780959,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img30.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-09T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-10T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-11T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779518,
+           "item_Name": "Cereal Variety ",
+           "item_Name_Line_2": "Serving size 1 ",
+           "item_Type": "Breakfast Entrée",
+           "description": "",
+           "imageFileName": "0/img21.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779559,
+           "item_Name": "Chicken Tenders with Dinner Roll",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Juicy and delicious chicken tenders served with a WG roll.",
+           "imageFileName": "0/img31.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780036,
+           "item_Name": "Green Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img23.png"
+          },
+          {
+           "item_Id": 780716,
+           "item_Name": "Sweet Potatoes",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img24.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-12T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779944,
+           "item_Name": "Cheeseburger",
+           "item_Name_Line_2": "Serving size 1 burger",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Charbroiled hamburger patty topped with an american cheese slice on a whole wheat bun",
+           "imageFileName": "0/img32.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-13T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779508,
+           "item_Name": "Breakfast Pizza",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "Savority turkey sausage & mozzarella cheese on top of whole grain crust.",
+           "imageFileName": "0/img8.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780154,
+           "item_Name": "Spaghetti with Meat Sauce & Breadstick",
+           "item_Name_Line_2": "Serving size 1 cup",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img39.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779924,
+           "item_Name": "Broccoli Florets",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img27.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-14T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779975,
+           "item_Name": "Corn Dog Nuggets",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "A menu favorite! Bite size corn dogs nuggets made to satisfy your afternoon cravings.",
+           "imageFileName": "0/img37.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-15T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780558,
+           "item_Name": "Egg Biscuit",
+           "item_Name_Line_2": "Serving size 1 biscuit",
+           "item_Type": "Breakfast Entrée",
+           "description": "Lightly browned scrambled egg served on a fluffy biscuit.",
+           "imageFileName": "0/img28.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780912,
+           "item_Name": "Stuffed Crust Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "One of the student's favorites! ",
+           "imageFileName": "0/img17.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780015,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img19.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-16T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-17T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-18T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019497,
+           "item_Name": "MLK Jr. Holiday: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 1019497,
+           "item_Name": "MLK Jr. Holiday: No School",
+           "item_Name_Line_2": "",
+           "item_Type": null,
+           "description": "",
+           "imageFileName": "0/img38.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-19T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780846,
+           "item_Name": "Chicken Quesadilla Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img40.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-20T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779508,
+           "item_Name": "Breakfast Pizza",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "Savority turkey sausage & mozzarella cheese on top of whole grain crust.",
+           "imageFileName": "0/img8.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775384,
+           "item_Name": "Corn Dog",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-21T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 797633,
+           "item_Name": "Hamburger on Whole Wheat Bun",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Charbroiled beef patty on whole wheat bun",
+           "imageFileName": "0/img41.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779924,
+           "item_Name": "Broccoli Florets",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img27.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-22T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779949,
+           "item_Name": "Chicken Biscuit ",
+           "item_Name_Line_2": "Serving size 1 sandwich",
+           "item_Type": "Breakfast Entrée",
+           "description": "Delicious chicken patty on fluffy biscuit",
+           "imageFileName": "0/img16.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780012,
+           "item_Name": "Fish Treasures with Dinner Roll",
+           "item_Name_Line_2": "Serving size 4 nuggets",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Whole grain breaded pollock sea wonders served with whole wheat bun",
+           "imageFileName": "0/img29.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780959,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img30.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-23T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-24T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-25T00:00:00",
+    "weekDayName": "Monday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779518,
+           "item_Name": "Cereal Variety ",
+           "item_Name_Line_2": "Serving size 1 ",
+           "item_Type": "Breakfast Entrée",
+           "description": "",
+           "imageFileName": "0/img21.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779559,
+           "item_Name": "Chicken Tenders with Dinner Roll",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Juicy and delicious chicken tenders served with a WG roll.",
+           "imageFileName": "0/img31.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780036,
+           "item_Name": "Green Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img23.png"
+          },
+          {
+           "item_Id": 780716,
+           "item_Name": "Sweet Potatoes",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img24.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-26T00:00:00",
+    "weekDayName": "Tuesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779775,
+           "item_Name": "Sweet Potato  Cinnamon Roll",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG breading",
+           "imageFileName": "0/img1.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779488,
+           "item_Name": "Bean & Cheese Burrito with Mild Salsa",
+           "item_Name_Line_2": "",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "",
+           "imageFileName": "0/img4.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 779979,
+           "item_Name": "Golden Corn",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img6.png"
+          },
+          {
+           "item_Id": 779732,
+           "item_Name": "Vegetarian Refried Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img7.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-27T00:00:00",
+    "weekDayName": "Wednesday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779508,
+           "item_Name": "Breakfast Pizza",
+           "item_Name_Line_2": "Serving size 1 portion",
+           "item_Type": "Breakfast Entrée",
+           "description": "Savority turkey sausage & mozzarella cheese on top of whole grain crust.",
+           "imageFileName": "0/img8.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780708,
+           "item_Name": "RibQue Sandwich",
+           "item_Name_Line_2": "Serving size 1 sandwich",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Rib shaped pork patty.",
+           "imageFileName": "0/img9.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780160,
+           "item_Name": "Spinach",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img10.png"
+          },
+          {
+           "item_Id": 779932,
+           "item_Name": "Carrots",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img11.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-28T00:00:00",
+    "weekDayName": "Thursday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 779615,
+           "item_Name": "French Toast Sticks",
+           "item_Name_Line_2": "Serving size 3 portions",
+           "item_Type": "Breakfast Entrée",
+           "description": "WG bread",
+           "imageFileName": "0/img12.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 775227,
+           "item_Name": "Hot Dog on Whole Wheat Bun",
+           "item_Name_Line_2": "Serving size 1 Hot Dog",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "An American favorite. (No Pork)",
+           "imageFileName": "0/img13.png"
+          },
+          {
+           "item_Id": 779528,
+           "item_Name": "Cheese Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Nordones hot & cheesy pizza.",
+           "imageFileName": "0/img5.png"
+          },
+          {
+           "item_Id": 780932,
+           "item_Name": "Chef Salad",
+           "item_Name_Line_2": "Serving size 1 salad",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Chef salads include ham, cheddar cheese, lettuce, cucumbers, tomato\nand dinner roll",
+           "imageFileName": null
+          },
+          {
+           "item_Id": 780113,
+           "item_Name": "Sweet Peas",
+           "item_Name_Line_2": "Serving Size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img14.png"
+          },
+          {
+           "item_Id": 775371,
+           "item_Name": "Vegetarian Baked Beans",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "Our baked beans are a fan favorite.  ",
+           "imageFileName": "0/img15.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-29T00:00:00",
+    "weekDayName": "Friday"
+   },
+   "menuBlocks": [
+    {
+     "blockName": "Breakfast",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780558,
+           "item_Name": "Egg Biscuit",
+           "item_Name_Line_2": "Serving size 1 biscuit",
+           "item_Type": "Breakfast Entrée",
+           "description": "Lightly browned scrambled egg served on a fluffy biscuit.",
+           "imageFileName": "0/img28.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          },
+          {
+           "item_Id": 780022,
+           "item_Name": "100% Fruit Juice - Assorted Flavors",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "Variety of Juice.",
+           "imageFileName": "0/img3.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "blockName": "Lunch",
+     "blackedOut": false,
+     "noScheduleText": null,
+     "cafeteriaLineList": {
+      "data": [
+       {
+        "name": "",
+        "foodItemList": {
+         "data": [
+          {
+           "item_Id": 780912,
+           "item_Name": "Stuffed Crust Pizza",
+           "item_Name_Line_2": "Serving size 1 slice",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "One of the student's favorites! ",
+           "imageFileName": "0/img17.png"
+          },
+          {
+           "item_Id": 779704,
+           "item_Name": "Peanut Butter & Jelly",
+           "item_Name_Line_2": "(Soy Butter Available) Serving size 1 sandwich ",
+           "item_Type": "Entrée (Choose 1)",
+           "description": "Smucker's UnCrustables Peanut Butter & Jelly Sandwich- Strawberry or Grape on whole wheat bread",
+           "imageFileName": "0/img18.png"
+          },
+          {
+           "item_Id": 780015,
+           "item_Name": "French Fries",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img19.png"
+          },
+          {
+           "item_Id": 780090,
+           "item_Name": "Mixed Vegetables",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Vegetables",
+           "description": "",
+           "imageFileName": "0/img20.png"
+          },
+          {
+           "item_Id": 779625,
+           "item_Name": "Fruit Variety",
+           "item_Name_Line_2": "Serving size 1/2 cup",
+           "item_Type": "Fruit",
+           "description": "We serve a variety of fresh, canned, or dried fruit. ",
+           "imageFileName": "0/img2.png"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-30T00:00:00",
+    "weekDayName": "Saturday"
+   },
+   "menuBlocks": []
+  },
+  {
+   "dateInformation": {
+    "dateFull": "2027-01-31T00:00:00",
+    "weekDayName": "Sunday"
+   },
+   "menuBlocks": []
+  }
+ ]
+}
