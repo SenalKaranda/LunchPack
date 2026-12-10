@@ -1,4 +1,5 @@
 // Stars: earned for brave tasting (and planning the week), spent on rewards the grown-ups set.
+// Off unless a grown-up turns it on (settings.starsOn); while off nothing is earned.
 // A ledger, not a counter, so changing how many stars something is worth never rewrites the past,
 // and grown-ups can see where every star came from. Pure functions only: each returns a new ledger.
 //
@@ -78,11 +79,14 @@ export function refund(ledger, id) {
   return ledger.filter((e) => !(e.id === id && e.kind === 'spend'));
 }
 
-/** Stars for foods tried before the ledger existed (data saved by an older version). */
-export function ledgerFromTasted(tasted = [], perTry, foodInfo = {}) {
-  let ledger = [];
+/**
+ * Credit foods already tried (state.tasted) that have no stars yet. Used when a grown-up turns stars on,
+ * so tries made before (or while stars were off) still count. One award per food, as with earnTry.
+ */
+export function creditTriedFoods(ledger, tasted = [], perTry, foodInfo = {}) {
+  let out = ledger;
   for (const t of tasted) {
-    ({ ledger } = earnTry(ledger, { key: t.key, name: foodInfo[t.key]?.name || t.key, date: t.date }, perTry));
+    ({ ledger: out } = earnTry(out, { key: t.key, name: foodInfo[t.key]?.name || t.key, date: t.date }, perTry));
   }
-  return ledger;
+  return out;
 }

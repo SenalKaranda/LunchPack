@@ -6,7 +6,7 @@ each food 😍 🙂 🤢, and plans the week with them: loved specials → schoo
 and the Android app sends reminders and has a home-screen widget.
 
 - **Kid-first UI:** big pictures, emoji faces, a week "reveal" with confetti and sounds, and a 🌟 try-it challenge for new foods.
-- **Stars & rewards:** trying a new food (and planning a whole week) earns ⭐ stars; your kid spends them on rewards *you* set, with your prices.
+- **Stars & rewards (optional, off by default):** trying a new food (and planning a whole week) earns ⭐ stars; your kid spends them on rewards *you* set, with your prices.
 - **Calendar:** week, month and 3-month views, coloured by school lunch / lunchbox / still to choose / no school.
 - **Break-aware:** holidays and breaks come from the menu ("Winter Break · back to school Tue Jan 5") and show on Today, the calendar and the widget. Reminders say "no school tomorrow" and "back to school tomorrow", and skip planning nudges for weeks off.
 - **Grown-up-only foods:** some menus list entrées only adults can get (often a chef salad). Hide them and LunchPack never shows or suggests them.
@@ -98,6 +98,10 @@ Grown-ups can adjust which foods count as "every day" and how many passes there 
 Hidden grown-up-only foods are left out before any of this runs. A day with nothing left for kids is a pack day.
 
 ## Stars & rewards
+
+**Off by default.** Turn it on in **Grown-ups → ⭐ Stars & rewards**. While it's off there's no star counter and no rewards screen,
+and nothing is earned. The 🌟 try-it challenge still works as before. When you turn it on, foods already tried count straight away
+(once each, at the current value).
 
 | Earns stars | Default | Set in Grown-ups |
 | --- | --- | --- |

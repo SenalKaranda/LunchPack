@@ -1,7 +1,7 @@
 // App state, persisted in this device's storage. Nothing leaves the device except
 // menu requests to MealViewer.
 
-import { DEFAULT_REWARDS, ledgerFromTasted } from './stars.js';
+import { DEFAULT_REWARDS } from './stars.js';
 
 const STORAGE_KEY = 'lunchpack:v1';
 
@@ -44,6 +44,7 @@ export function defaultState() {
       passLimit: 2,
       backupOverrides: {},
       hiddenFoods: {}, // foodKey -> true: grown-up-only entrées LunchPack ignores
+      starsOn: false, // stars & rewards: off unless a grown-up turns them on
       starsPerTry: 3, // brave-taster challenge
       starsPerWeek: 1, // every day of a week planned (paid at the week reveal)
       sounds: true,
@@ -80,10 +81,6 @@ function merge(base, saved) {
   // Saved before day-off reminders existed: follow the other reminders (all off stays all off).
   if (saved.settings?.reminders && saved.settings.reminders.daysOff === undefined) {
     out.settings.reminders.daysOff = !!(out.settings.reminders.packEvening || out.settings.reminders.weeklyNudge);
-  }
-  // Saved before stars existed: foods already tried still count.
-  if (!Array.isArray(saved.stars)) {
-    out.stars = ledgerFromTasted(out.tasted || [], out.settings.starsPerTry, out.foodInfo || {});
   }
   return out;
 }

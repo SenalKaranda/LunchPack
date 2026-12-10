@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { starBalance, earnTry, earnWeek, giftStars, spendStars, owedRewards, markGiven, refund, ledgerFromTasted, DEFAULT_REWARDS }
+import { starBalance, earnTry, earnWeek, giftStars, spendStars, owedRewards, markGiven, refund, creditTriedFoods, DEFAULT_REWARDS }
   from '../www/js/stars.js';
 
 test('trying a new food earns stars once per food', () => {
@@ -49,10 +49,15 @@ test('grown-ups can take stars away, but never below zero', () => {
   assert.equal(giftStars(ledger, { n: -1, date: 'd' }).entry, null);
 });
 
-test('foods tried before stars existed still count', () => {
-  const ledger = ledgerFromTasted([{ key: 'a', date: 'd1' }, { key: 'b', date: 'd2' }, { key: 'a', date: 'd3' }], 3, { a: { name: 'Apple pie' } });
+test('turning stars on credits foods already tried, once each, keeping what was earned', () => {
+  const tasted = [{ key: 'a', date: 'd1' }, { key: 'b', date: 'd2' }, { key: 'a', date: 'd3' }];
+  const ledger = creditTriedFoods([], tasted, 3, { a: { name: 'Apple pie' } });
   assert.equal(starBalance(ledger), 6);
   assert.equal(ledger[0].name, 'Apple pie');
+  // Off and on again: nothing is paid twice.
+  assert.equal(starBalance(creditTriedFoods(ledger, tasted, 5)), 6);
+  // A new try since then is credited at the current value.
+  assert.equal(starBalance(creditTriedFoods(ledger, [...tasted, { key: 'c', date: 'd4' }], 5)), 11);
 });
 
 test('default rewards are not food', () => {

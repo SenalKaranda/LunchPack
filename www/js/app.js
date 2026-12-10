@@ -5,7 +5,7 @@ import { LOVE, OKAY, NOPE, backupSet, detectEverydayItems, suggestDay, resolveDa
   passesLeft, weekSummary, shoppingList, pendingTastePrompts, foodCatalog, withoutHidden } from './engine.js';
 import { loadState, saveState, defaultState, exportState, importState, PACK_CATEGORIES } from './store.js';
 import { findBreaks, breakOn, upcomingBreak, backText, breakSpan } from './breaks.js';
-import { starBalance, earnTry, earnWeek, giftStars, spendStars, owedRewards, markGiven, refund } from './stars.js';
+import { starBalance, earnTry, earnWeek, giftStars, spendStars, owedRewards, markGiven, refund, creditTriedFoods } from './stars.js';
 import { buildReminders } from './reminders.js';
 import { remindersSupported, syncReminders, testNotification, ensurePermission } from './notify.js';
 import { buildWidgetSnapshot, syncWidget, widgetSupported, describeDay } from './widget.js';
@@ -96,6 +96,10 @@ function breaks() {
 }
 function backups() {
   return backupSet(menu(), state.settings.backupOverrides);
+}
+/** Stars & rewards are optional; off until a grown-up turns them on. */
+function starsOn() {
+  return !!state.settings.starsOn;
 }
 /** First-run setup still going (grown-up steps, then the kid's name). */
 function inSetup() {
@@ -356,8 +360,8 @@ function renderTopbar() {
       h('div', { class: 'hello' }, s.kidName ? `Hi ${s.kidName}!` : 'Hi there!'),
       h('div', { class: 'school' }, s.schoolName || s.schoolId)),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'star-pill', 'aria-label': `${starBalance(state.stars)} stars. Open rewards.`, onClick: () => { sfx.tap(); go('rewards'); } },
-      '⭐ ', String(starBalance(state.stars))),
+    starsOn() ? h('button', { class: 'star-pill', 'aria-label': `${starBalance(state.stars)} stars. Open rewards.`, onClick: () => { sfx.tap(); go('rewards'); } },
+      '⭐ ', String(starBalance(state.stars))) : null,
     ui.loading ? h('span', { class: 'offline-pill' }, '⏳ Updating menu…') : null,
     !ui.loading && ui.offline ? h('span', { class: 'offline-pill', title: 'Couldn’t reach MealViewer' }, '📴 Saved menu') : null,
     menu()?.logo ? h('img', { class: 'logo', src: menu().logo, alt: '', onError: (e) => e.target.remove() }) : null,
@@ -447,9 +451,9 @@ function viewOnboarding() {
         h('li', {}, '😍 Your kid loves the day’s special → ', h('strong', {}, 'school lunch')),
         h('li', {}, '🤢 They don’t like it → ', h('strong', {}, 'pack a lunchbox')),
         h('li', {}, '🆕 New, or just OK → ', h('strong', {}, 'your kid decides'), ' (new foods come with a 🌟 try-it challenge)'),
-        h('li', {}, '⭐ Trying a new food earns stars to spend on rewards ', h('strong', {}, 'you'), ' pick (not food treats)')),
+        starsOn() ? h('li', {}, '⭐ Trying a new food earns stars to spend on rewards ', h('strong', {}, 'you'), ' pick (not food treats)') : null),
       passesSettings(),
-      h('p', { class: 'muted small' }, 'You can change all of this later in ⚙️ Grown-ups, along with the lunchbox foods you keep at home and the rewards and star prices.'),
+      h('p', { class: 'muted small' }, 'You can change all of this later in ⚙️ Grown-ups, along with the lunchbox foods you keep at home. Optional stars & rewards are there too (off to start).'),
       dots,
       h('button', { class: 'btn big block', onClick: next }, 'Next →'),
       back());
@@ -663,6 +667,7 @@ function tastePromptCard(p) {
         commit((s) => {
           s.ratings[p.food.key] = r;
           s.tasted.push({ key: p.food.key, date: p.date, rating: r });
+          if (!s.settings.starsOn) return;
           const res = earnTry(s.stars, { key: p.food.key, name: p.food.name, date: p.date }, s.settings.starsPerTry);
           s.stars = res.ledger;
           earned = res.entry;
@@ -740,23 +745,36 @@ function viewToday() {
   }
   if (todo.length) add(out, h('div', {}, h('div', { class: 'section-title' }, h('h2', {}, 'To do')), h('div', { class: 'quick-grid' }, todo)));
 
+  add(out, braveTasterCard());
+  return out;
+}
+
+/** The try-it challenge on Today; with stars on, also the balance and the way to the rewards. */
+function braveTasterCard() {
   const tried = state.tasted.length;
+  const shelf = tried ? h('div', { class: 'stars-shelf', 'aria-hidden': 'true' }, state.tasted.slice(-12).map((x) => FACE[x.rating] || '⭐').join('')) : null;
+  const title = h('h3', {}, tried ? `Brave taster: ${tried} new food${tried === 1 ? '' : 's'} tried!` : 'Brave taster challenge');
+  if (!starsOn()) {
+    return h('div', { class: 'card row' },
+      h('div', { style: { fontSize: '44px' }, 'aria-hidden': 'true' }, '🌟'),
+      h('div', { class: 'grow', style: { flex: 1 } }, title,
+        h('p', { class: 'muted small' }, tried ? 'Keep trying new things!' : 'Pick 🌟 Try it! on a new-food day, then tell me how it was.'),
+        shelf));
+  }
   const bal = starBalance(state.stars);
   const goal = [...state.rewards].filter((r) => r.cost > bal).sort((a, b) => a.cost - b.cost)[0];
   const canGet = state.rewards.some((r) => r.cost <= bal);
-  add(out, h('div', { class: 'card row wrap' },
+  return h('div', { class: 'card row wrap' },
     h('div', { style: { fontSize: '44px' }, 'aria-hidden': 'true' }, '🌟'),
     h('div', { class: 'grow', style: { flex: 1, minWidth: '200px' } },
-      h('h3', {}, tried ? `Brave taster: ${tried} new food${tried === 1 ? '' : 's'} tried!` : 'Brave taster challenge'),
+      title,
       h('p', { class: 'muted small' }, [
         `You have ⭐ ${bal}.`,
         canGet ? 'You can get a reward!' : goal ? `${goal.cost - bal} more for ${goal.emoji} ${goal.name}.` : null,
         tried ? null : 'Pick 🌟 Try it! on a new-food day, then tell me how it was.',
       ].filter(Boolean).join(' ')),
-      tried ? h('div', { class: 'stars-shelf', 'aria-hidden': 'true' }, state.tasted.slice(-12).map((x) => FACE[x.rating] || '⭐').join('')) : null),
-    h('button', { class: `btn ${canGet ? 'yellow' : 'ghost'}`, onClick: () => { sfx.tap(); go('rewards'); } }, '🎁 Rewards')));
-
-  return out;
+      shelf),
+    h('button', { class: `btn ${canGet ? 'yellow' : 'ghost'}`, onClick: () => { sfx.tap(); go('rewards'); } }, '🎁 Rewards'));
 }
 
 function loadingOrError() {
@@ -1190,9 +1208,21 @@ function starsSettings() {
   const costInput = (v) => h('input', { class: 'input cost-input', type: 'number', min: '1', max: '99', value: String(v), 'aria-label': 'Cost in stars' });
   const cost = (v, fallback) => Math.max(1, Math.min(99, Math.round(Number(v)) || fallback));
 
+  const onOff = h('div', { class: 'setting-row' },
+    h('div', { class: 'grow' }, h('h2', {}, '⭐ Stars & rewards'),
+      h('div', { class: 'muted small' }, s.starsOn
+        ? 'Your kid earns stars for trying new foods and planning the week, then spends them on rewards you choose.'
+        : 'Optional. Your kid would earn stars for trying new foods and planning the week, and spend them on rewards you choose. Off: no stars, no rewards screen.')),
+    toggle(!!s.starsOn, (on) => commit((st) => {
+      st.settings.starsOn = on;
+      // Foods already tried count straight away (once each).
+      if (on) st.stars = creditTriedFoods(st.stars, st.tasted, st.settings.starsPerTry, st.foodInfo);
+    }, { reschedule: false }), 'Stars and rewards'));
+  if (!s.starsOn) return h('div', { class: 'card' }, onOff);
+
   return h('div', { class: 'card stack' },
-    h('h2', {}, '⭐ Stars & rewards'),
-    h('p', { class: 'muted small' }, 'Your kid earns stars for trying new foods and planning the week, then spends them on rewards you choose. Reward the trying, not how much gets eaten or picking school lunch, and keep rewards non-food: that’s what helps kids come to like new foods.'),
+    onOff,
+    h('p', { class: 'note' }, 'Reward the trying, not how much gets eaten or picking school lunch, and keep rewards non-food. That’s what helped kids come to like new foods in studies. Tasting is on the honor system: the star history below shows what was claimed.'),
     owed.length ? h('div', { class: 'owed-list' },
       h('div', { class: 'label' }, '🎁 Rewards to hand over'),
       owed.map((e) => h('div', { class: 'setting-row' },
@@ -1640,6 +1670,7 @@ function revealOverlay(monday) {
     let earned = null;
     commit((s) => {
       s.revealed[monday] = true;
+      if (!s.settings.starsOn) return;
       const res = earnWeek(s.stars, { week: monday, date: todayKey() }, s.settings.starsPerWeek);
       s.stars = res.ledger;
       earned = res.entry;
@@ -1662,6 +1693,7 @@ function render() {
   renderTopbar();
   renderTabs();
   let view;
+  if (ui.tab === 'rewards' && !starsOn()) ui.tab = 'today';
   if (inSetup()) view = viewOnboarding();
   else {
     view = ({ today: viewToday, plan: viewPlan, rate: viewRate, box: viewBox, grownups: viewGrownups, rewards: viewRewards }[ui.tab] || viewToday)();
