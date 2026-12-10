@@ -1,6 +1,8 @@
 // App state, persisted in this device's storage. Nothing leaves the device except
 // menu requests to MealViewer.
 
+import { DEFAULT_REWARDS, ledgerFromTasted } from './stars.js';
+
 const STORAGE_KEY = 'lunchpack:v1';
 
 export const DEFAULT_PACK_ITEMS = [
@@ -41,6 +43,9 @@ export function defaultState() {
       avatar: '🦖',
       passLimit: 2,
       backupOverrides: {},
+      hiddenFoods: {}, // foodKey -> true: grown-up-only entrées LunchPack ignores
+      starsPerTry: 3, // brave-taster challenge
+      starsPerWeek: 1, // every day of a week planned (paid at the week reveal)
       sounds: true,
       reminders: {
         packEvening: true,
@@ -48,6 +53,7 @@ export function defaultState() {
         weeklyNudge: true,
         nudgeDay: 0, // Sunday
         nudgeTime: '17:00',
+        daysOff: true, // "no school tomorrow" / "back to school tomorrow", at packTime
       },
     },
     ratings: {}, // foodKey -> 'love' | 'okay' | 'nope'
@@ -55,6 +61,8 @@ export function defaultState() {
     plan: {}, // 'YYYY-MM-DD' -> { choice, viaPass, tryNew: [], pack: [] }
     packItems: DEFAULT_PACK_ITEMS.map((p) => ({ ...p })),
     tasted: [], // [{ key, date, rating }] new foods tried at school
+    stars: [], // star ledger, see stars.js
+    rewards: DEFAULT_REWARDS.map((r) => ({ ...r })), // [{ id, emoji, name, cost }] set by grown-ups
     dismissedPrompts: {}, // 'date|key' -> true
     revealed: {}, // mondayKey -> true
     shoppingChecked: {}, // mondayKey -> { itemId: true }
@@ -69,6 +77,14 @@ function merge(base, saved) {
   out.settings.reminders = { ...base.settings.reminders, ...(saved.settings?.reminders || {}) };
   // Saved before setupDone existed: a connected school means setup was finished.
   if (saved.settings?.setupDone === undefined) out.settings.setupDone = !!out.settings.schoolId;
+  // Saved before day-off reminders existed: follow the other reminders (all off stays all off).
+  if (saved.settings?.reminders && saved.settings.reminders.daysOff === undefined) {
+    out.settings.reminders.daysOff = !!(out.settings.reminders.packEvening || out.settings.reminders.weeklyNudge);
+  }
+  // Saved before stars existed: foods already tried still count.
+  if (!Array.isArray(saved.stars)) {
+    out.stars = ledgerFromTasted(out.tasted || [], out.settings.starsPerTry, out.foodInfo || {});
+  }
   return out;
 }
 

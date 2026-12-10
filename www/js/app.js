@@ -1,12 +1,14 @@
 import { toKey, fromKey, addDaysKey, weekKeyOf, weekdaysOf, isWeekend, shortDayName, dayName,
-  prettyDate, relativeDayName, weekLabel, addDays, startOfWeek } from './dates.js';
-import { fetchMenu, parseSchoolId, SchoolNotFoundError } from './menu.js';
+  prettyDate, relativeDayName, weekLabel, daysBetween, monthKeyOf, addMonths, monthLabel, monthWeeks } from './dates.js';
+import { fetchMenu, parseSchoolId, SchoolNotFoundError, menuRange } from './menu.js';
 import { LOVE, OKAY, NOPE, backupSet, detectEverydayItems, suggestDay, resolveDay, makeChoice, needsPass,
-  passesLeft, weekSummary, shoppingList, pendingTastePrompts, foodCatalog } from './engine.js';
+  passesLeft, weekSummary, shoppingList, pendingTastePrompts, foodCatalog, withoutHidden } from './engine.js';
 import { loadState, saveState, defaultState, exportState, importState, PACK_CATEGORIES } from './store.js';
+import { findBreaks, breakOn, upcomingBreak, backText, breakSpan } from './breaks.js';
+import { starBalance, earnTry, earnWeek, giftStars, spendStars, owedRewards, markGiven, refund } from './stars.js';
 import { buildReminders } from './reminders.js';
 import { remindersSupported, syncReminders, testNotification, ensurePermission } from './notify.js';
-import { buildWidgetSnapshot, syncWidget, widgetSupported } from './widget.js';
+import { buildWidgetSnapshot, syncWidget, widgetSupported, describeDay } from './widget.js';
 import { foodEmoji, passInfo as passInfoFor, lunchboxItems, schoolMeal } from './labels.js';
 import { sfx, confetti, setSoundEnabled } from './fx.js';
 
@@ -63,6 +65,8 @@ setSoundEnabled(state.settings.sounds);
 const ui = {
   tab: 'today',
   weekOffset: null, // weeks from this week; null = auto
+  planView: 'week', // week | month | 3mo
+  calMonth: 0, // month view: months from this month (0-2)
   rateFilter: 'new',
   modal: null,
   loading: false,
@@ -74,8 +78,21 @@ const ui = {
   settingsMsg: {},
 };
 
+/** The saved menu with grown-up-only foods taken out: what every screen works from. */
+let menuMemo = { src: undefined, hidden: undefined, out: null, breaks: [] };
 function menu() {
-  return state.menuCache;
+  const src = state.menuCache;
+  const hidden = state.settings.hiddenFoods;
+  if (menuMemo.src !== src || menuMemo.hidden !== hidden) {
+    const out = withoutHidden(src, hidden);
+    menuMemo = { src, hidden, out, breaks: findBreaks(out) };
+  }
+  return menuMemo.out;
+}
+/** Breaks and holidays in the saved menu (breaks.js). */
+function breaks() {
+  menu();
+  return menuMemo.breaks;
 }
 function backups() {
   return backupSet(menu(), state.settings.backupOverrides);
@@ -97,24 +114,20 @@ function commit(mutate, { reschedule = true, rerender = true } = {}) {
  * ============================================================ */
 const MENU_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
-function menuStart() {
-  // Start at last week's Monday so "how was it?" prompts still have yesterday's menu on Mondays.
-  return addDays(startOfWeek(now()), -7);
-}
-
 async function refreshMenu({ force = false } = {}) {
   const id = state.settings.schoolId;
   if (!id) return;
   const cache = state.menuCache;
-  const start = toKey(menuStart());
-  const fresh = cache && cache.schoolId === id && cache.start === start && Date.now() - cache.fetchedAt < MENU_MAX_AGE_MS;
+  const range = menuRange(now());
+  const fresh = cache && cache.schoolId === id && cache.start === range.startKey && cache.end === range.endKey
+    && Date.now() - cache.fetchedAt < MENU_MAX_AGE_MS;
   if (fresh && !force) return;
   ui.loading = true;
   render();
   try {
-    const m = await fetchMenu(id, menuStart(), 49);
+    const m = await fetchMenu(id, range.start, range.numDays);
     commit((s) => {
-      s.menuCache = { ...m, schoolId: id, start, fetchedAt: Date.now() };
+      s.menuCache = { ...m, schoolId: id, start: range.startKey, end: range.endKey, fetchedAt: Date.now() };
       if (m.schoolName) s.settings.schoolName = m.schoolName;
       for (const day of Object.values(m.days)) {
         for (const f of day.entrees) s.foodInfo[f.key] = { name: f.name, img: f.img || s.foodInfo[f.key]?.img || null };
@@ -187,6 +200,9 @@ const TABS = [
   { id: 'box', ico: '🛒', label: 'Lunchbox' },
   { id: 'grownups', ico: '⚙️', label: 'Grown-ups' },
 ];
+/** Screens reached from buttons rather than the tab bar. */
+const ROUTES = [...TABS.map((t) => t.id), 'rewards'];
+const isRoute = (id) => ROUTES.includes(id);
 
 function go(tab) {
   if (tab === ui.tab) return;
@@ -221,7 +237,7 @@ window.addEventListener('popstate', () => {
     return;
   }
   const tab = (location.hash || '#today').slice(1);
-  ui.tab = TABS.some((t) => t.id === tab) ? tab : 'today';
+  ui.tab = isRoute(tab) ? tab : 'today';
   render();
 });
 
@@ -266,7 +282,8 @@ function choose(date, choice) {
   if (!res.ok) {
     sfx.oops();
     const p = passInfo();
-    toast(state.settings.passLimit === 0 ? `${p.Name}es are turned off.` : `No ${p.name}es left this week! ${p.emoji}`);
+    if (res.why === 'no-food') toast('There’s no kids’ lunch on the menu that day.');
+    else toast(state.settings.passLimit === 0 ? `${p.Name}es are turned off.` : `No ${p.name}es left this week! ${p.emoji}`);
     return;
   }
   commit((s) => {
@@ -311,6 +328,7 @@ function sayFor(day) {
   if (s.reason === 'love') return { cls: 'school', text: `😍 You love ${star}!` };
   if (s.reason === 'new') return { cls: 'decide', text: `🆕 New food: ${star}! Try it, or pack?` };
   if (s.reason === 'okay') return { cls: 'decide', text: `🙂 ${star} is OK. You choose!` };
+  if (s.reason === 'none') return { cls: 'pack', text: '🍽️ No kids’ lunch on the menu. Pack day!' };
   const not = star ? `🤢 Not a fan of ${star}.` : '🤢 Nothing yummy today.';
   if (s.backupOption && state.settings.passLimit > 0) {
     return { cls: 'pack', text: `${not} Pack, or use a ${p.name} for ${s.backupOption.name}?` };
@@ -338,6 +356,8 @@ function renderTopbar() {
       h('div', { class: 'hello' }, s.kidName ? `Hi ${s.kidName}!` : 'Hi there!'),
       h('div', { class: 'school' }, s.schoolName || s.schoolId)),
     h('div', { class: 'spacer' }),
+    h('button', { class: 'star-pill', 'aria-label': `${starBalance(state.stars)} stars. Open rewards.`, onClick: () => { sfx.tap(); go('rewards'); } },
+      '⭐ ', String(starBalance(state.stars))),
     ui.loading ? h('span', { class: 'offline-pill' }, '⏳ Updating menu…') : null,
     !ui.loading && ui.offline ? h('span', { class: 'offline-pill', title: 'Couldn’t reach MealViewer' }, '📴 Saved menu') : null,
     menu()?.logo ? h('img', { class: 'logo', src: menu().logo, alt: '', onError: (e) => e.target.remove() }) : null,
@@ -380,7 +400,7 @@ const AVATARS = ['🦖', '🦄', '🐱', '🐶', '🐼', '🦊', '🐸', '🐵',
  */
 function onboardSteps() {
   // Reminders only exist in the Android app.
-  return remindersSupported() ? ['school', 'rules', 'reminders', 'hello', 'name'] : ['school', 'rules', 'hello', 'name'];
+  return remindersSupported() ? ['school', 'foods', 'rules', 'reminders', 'hello', 'name'] : ['school', 'foods', 'rules', 'hello', 'name'];
 }
 
 function viewOnboarding() {
@@ -400,12 +420,23 @@ function viewOnboarding() {
     return h('div', { class: 'onboard card stack-lg' },
       grownUpLabel,
       h('h1', { class: 'center' }, 'Grown-ups first'),
-      h('p', {}, `A quick setup for you: connect the school’s lunch menu, check the lunch rules${remindersSupported() ? ' and reminders' : ''}. Then hand the tablet to your kid.`),
+      h('p', {}, `A quick setup for you: connect the school’s lunch menu, hide any grown-up-only foods, check the lunch rules${remindersSupported() ? ' and reminders' : ''}. Then hand the tablet to your kid.`),
       schoolFinder({ onConnected: () => { ui.onboardStep = step + 1; } }),
       h('details', { class: 'restore' },
         h('summary', {}, 'Reinstalling? Restore a backup instead'),
         h('div', { class: 'stack' }, area, h('button', { class: 'btn small ghost', onClick: () => restoreBackup(area.value) }, '♻️ Restore'))),
       dots);
+  }
+
+  if (id === 'foods') {
+    return h('div', { class: 'onboard card stack-lg' },
+      grownUpLabel,
+      h('h1', { class: 'center' }, '🙈 Any grown-up-only foods?'),
+      hiddenFoodsSettings({ heading: false }),
+      h('p', { class: 'muted small' }, 'Not sure? Skip this. You can hide foods any time in ⚙️ Grown-ups.'),
+      dots,
+      h('button', { class: 'btn big block', onClick: next }, 'Next →'),
+      back());
   }
 
   if (id === 'rules') {
@@ -415,9 +446,10 @@ function viewOnboarding() {
       h('ul', { class: 'rules' },
         h('li', {}, '😍 Your kid loves the day’s special → ', h('strong', {}, 'school lunch')),
         h('li', {}, '🤢 They don’t like it → ', h('strong', {}, 'pack a lunchbox')),
-        h('li', {}, '🆕 New, or just OK → ', h('strong', {}, 'your kid decides'), ' (new foods come with a 🌟 try-it challenge)')),
+        h('li', {}, '🆕 New, or just OK → ', h('strong', {}, 'your kid decides'), ' (new foods come with a 🌟 try-it challenge)'),
+        h('li', {}, '⭐ Trying a new food earns stars to spend on rewards ', h('strong', {}, 'you'), ' pick (not food treats)')),
       passesSettings(),
-      h('p', { class: 'muted small' }, 'You can change all of this later in ⚙️ Grown-ups, along with the list of lunchbox foods you keep at home.'),
+      h('p', { class: 'muted small' }, 'You can change all of this later in ⚙️ Grown-ups, along with the lunchbox foods you keep at home and the rewards and star prices.'),
       dots,
       h('button', { class: 'btn big block', onClick: next }, 'Next →'),
       back());
@@ -429,7 +461,7 @@ function viewOnboarding() {
       if (want) allowed = await ensurePermission();
       if (!allowed) {
         // No permission (or no reminders wanted): switch them off so the kid is never asked later.
-        commit((st) => { st.settings.reminders = { ...st.settings.reminders, packEvening: false, weeklyNudge: false }; }, { rerender: false });
+        commit((st) => { st.settings.reminders = { ...st.settings.reminders, packEvening: false, weeklyNudge: false, daysOff: false }; }, { rerender: false });
         if (want) toast('Notifications are blocked. You can turn reminders on later in Grown-ups.');
       }
       next();
@@ -437,7 +469,7 @@ function viewOnboarding() {
     return h('div', { class: 'onboard card stack-lg' },
       grownUpLabel,
       h('h1', { class: 'center' }, '🔔 Reminders'),
-      h('p', {}, 'LunchPack can remind your kid the evening before a pack-lunch day, and once a week to plan. Android will ask you to allow notifications.'),
+      h('p', {}, 'LunchPack can remind your kid the evening before a pack-lunch day or a day off, and once a week to plan (not during breaks). Android will ask you to allow notifications.'),
       reminderSettings(),
       dots,
       h('button', { class: 'btn big block', onClick: () => finish(true) }, '🔔 Turn on reminders'),
@@ -501,8 +533,9 @@ function schoolFinder({ onConnected }) {
     btn.disabled = true;
     btn.textContent = '⏳ Looking…';
     try {
-      const m = await fetchMenu(id, menuStart(), 49);
-      ui.onboardSchool = { id, menu: m };
+      const range = menuRange(now());
+      const m = await fetchMenu(id, range.start, range.numDays);
+      ui.onboardSchool = { id, menu: m, range };
       render();
     } catch (err) {
       btn.disabled = false;
@@ -520,11 +553,10 @@ function schoolFinder({ onConnected }) {
         found.menu.logo ? h('img', { src: found.menu.logo, alt: '', onError: (e) => e.target.remove() }) : h('div', { style: { fontSize: '40px' } }, '🏫'),
         h('div', {}, h('h3', {}, found.menu.schoolName || found.id), h('p', { class: 'small muted' }, `${days} school-day menus found`))),
       h('button', { class: 'btn school big block', onClick: () => {
-        const start = toKey(menuStart());
         commit((s) => {
           s.settings.schoolId = found.id;
           s.settings.schoolName = found.menu.schoolName || found.id;
-          s.menuCache = { ...found.menu, schoolId: found.id, start, fetchedAt: Date.now() };
+          s.menuCache = { ...found.menu, schoolId: found.id, start: found.range.startKey, end: found.range.endKey, fetchedAt: Date.now() };
           for (const day of Object.values(found.menu.days)) {
             for (const f of day.entrees) s.foodInfo[f.key] = { name: f.name, img: f.img };
           }
@@ -551,12 +583,26 @@ function schoolFinder({ onConnected }) {
  * ============================================================ */
 function nextSchoolDay(afterKey) {
   const m = menu();
-  for (let i = 1; i <= 21; i++) {
+  // Far enough to see past summer break when the menu goes that far.
+  for (let i = 1; i <= 120; i++) {
     const k = addDaysKey(afterKey, i);
     const d = m?.days?.[k];
     if (d && !d.noSchool) return k;
   }
   return null;
+}
+
+/** A day off: which break, and when school is back. */
+function breakHero(date, b) {
+  const t = todayKey();
+  const rel = relativeDayName(date, t);
+  const when = rel === dayName(date) ? 'Coming up' : rel;
+  const left = b.back ? daysBetween(t, b.back) : null;
+  return h('div', { class: 'card day-hero noschool' },
+    h('div', { class: 'when' }, `${when} · ${shortDayName(date)} ${prettyDate(date)}`),
+    h('div', { class: 'verdict' }, `${b.emoji} No school!`),
+    h('div', { class: 'break-name' }, b.name),
+    h('p', { class: 'muted' }, b.back ? `${backText(b)}${left > 1 ? ` (in ${left} days)` : ''}` : 'Enjoy your day off!'));
 }
 
 function heroCard(date, { big = true } = {}) {
@@ -569,8 +615,7 @@ function heroCard(date, { big = true } = {}) {
   const whenLine = h('div', { class: 'when' }, `${when} · ${shortDayName(date)} ${prettyDate(date)}`);
 
   if (sug.status === 'noschool') {
-    return h('div', { class: 'card day-hero' }, whenLine,
-      h('div', { class: 'verdict' }, '🎉 No school!'), h('p', { class: 'muted' }, sug.label));
+    return breakHero(date, breakOn(breaks(), date) || { name: sug.label || 'Day off', emoji: '🎉', back: null });
   }
   if (sug.status === 'unknown') {
     return h('div', { class: 'card day-hero' }, whenLine,
@@ -614,13 +659,18 @@ function tastePromptCard(p) {
         h('p', { class: 'muted' }, 'How was it?'))),
     faceButtons(p.food, null, {
       onRate: (r) => {
+        let earned = null;
         commit((s) => {
           s.ratings[p.food.key] = r;
           s.tasted.push({ key: p.food.key, date: p.date, rating: r });
+          const res = earnTry(s.stars, { key: p.food.key, name: p.food.name, date: p.date }, s.settings.starsPerTry);
+          s.stars = res.ledger;
+          earned = res.entry;
         });
         sfx.fanfare();
         confetti({ count: 90 });
-        toast(r === LOVE ? 'A new favorite! 🎉' : 'Thanks for being a brave taster! 🌟');
+        const stars = earned ? ` +${earned.n} ⭐` : '';
+        toast(r === LOVE ? `A new favorite! 🎉${stars}` : `Thanks for being a brave taster!${stars || ' 🌟'}`);
       },
     }),
     h('button', { class: 'linkbtn', onClick: () => commit((s) => { s.dismissedPrompts[`${p.date}|${p.food.key}`] = true; }, { reschedule: false }) }, 'I didn’t try it'));
@@ -638,8 +688,10 @@ function viewToday() {
   const heroes = [];
   const afterSchool = now().getHours() >= SCHOOL_OVER_HOUR;
   const next = nextSchoolDay(t);
+  const brkToday = breakOn(breaks(), t);
   if (isWeekend(t)) {
-    heroes.push(h('div', { class: 'card day-hero' }, h('div', { class: 'when' }, `Today · ${dayName(t)}`), h('div', { class: 'verdict' }, '😎 It’s the weekend!'), h('p', { class: 'muted' }, 'No school today.')));
+    heroes.push(brkToday ? breakHero(t, brkToday)
+      : h('div', { class: 'card day-hero' }, h('div', { class: 'when' }, `Today · ${dayName(t)}`), h('div', { class: 'verdict' }, '😎 It’s the weekend!'), h('p', { class: 'muted' }, 'No school today.')));
     if (next) heroes.push(heroCard(next, { big: false }));
   } else if (afterSchool && next) {
     // School's out: today's lunch is history, focus on what's coming.
@@ -651,6 +703,17 @@ function viewToday() {
     if (next) heroes.push(heroCard(next, { big: false }));
   }
   add(out, h('div', { class: 'hero-grid' }, heroes));
+
+  // A break or holiday coming up in the next two weeks.
+  const soon = !brkToday && upcomingBreak(breaks(), t, 14);
+  if (soon) {
+    const inDays = daysBetween(t, soon.start);
+    add(out, h('div', { class: 'card row break-soon' },
+      h('span', { class: 'big-emoji', 'aria-hidden': 'true' }, soon.emoji),
+      h('div', {},
+        h('h3', {}, soon.days >= 3 ? `${soon.name} is coming!` : `Day off: ${soon.name}`),
+        h('p', { class: 'muted small' }, [`No school ${breakSpan(soon)}`, inDays === 1 ? 'starts tomorrow' : `in ${inDays} days`, backText(soon)].filter(Boolean).join(' · ')))));
+  }
 
   // Things to do
   const thisWeek = weekKeyOf(t);
@@ -678,12 +741,20 @@ function viewToday() {
   if (todo.length) add(out, h('div', {}, h('div', { class: 'section-title' }, h('h2', {}, 'To do')), h('div', { class: 'quick-grid' }, todo)));
 
   const tried = state.tasted.length;
-  add(out, h('div', { class: 'card row' },
+  const bal = starBalance(state.stars);
+  const goal = [...state.rewards].filter((r) => r.cost > bal).sort((a, b) => a.cost - b.cost)[0];
+  const canGet = state.rewards.some((r) => r.cost <= bal);
+  add(out, h('div', { class: 'card row wrap' },
     h('div', { style: { fontSize: '44px' }, 'aria-hidden': 'true' }, '🌟'),
-    h('div', { class: 'grow', style: { flex: 1 } },
+    h('div', { class: 'grow', style: { flex: 1, minWidth: '200px' } },
       h('h3', {}, tried ? `Brave taster: ${tried} new food${tried === 1 ? '' : 's'} tried!` : 'Brave taster challenge'),
-      h('p', { class: 'muted small' }, tried ? 'Keep trying new things!' : 'Pick 🌟 Try it! on a new-food day, then tell me how it was.'),
-      tried ? h('div', { class: 'stars-shelf', 'aria-hidden': 'true' }, state.tasted.slice(-12).map((x) => FACE[x.rating] || '⭐').join('')) : null)));
+      h('p', { class: 'muted small' }, [
+        `You have ⭐ ${bal}.`,
+        canGet ? 'You can get a reward!' : goal ? `${goal.cost - bal} more for ${goal.emoji} ${goal.name}.` : null,
+        tried ? null : 'Pick 🌟 Try it! on a new-food day, then tell me how it was.',
+      ].filter(Boolean).join(' ')),
+      tried ? h('div', { class: 'stars-shelf', 'aria-hidden': 'true' }, state.tasted.slice(-12).map((x) => FACE[x.rating] || '⭐').join('')) : null),
+    h('button', { class: `btn ${canGet ? 'yellow' : 'ghost'}`, onClick: () => { sfx.tap(); go('rewards'); } }, '🎁 Rewards')));
 
   return out;
 }
@@ -702,6 +773,14 @@ function loadingOrError() {
 /* ============================================================
  * View: Plan week
  * ============================================================ */
+/** How many weeks ahead the saved menu goes. */
+function maxWeekOffset() {
+  const keys = Object.keys(menu()?.days || {});
+  if (!keys.length) return 1;
+  const last = keys.reduce((a, b) => (a > b ? a : b));
+  return Math.max(1, Math.round(daysBetween(weekKeyOf(todayKey()), weekKeyOf(last)) / 7));
+}
+
 function currentWeekOffset() {
   if (ui.weekOffset != null) return ui.weekOffset;
   const t = todayKey();
@@ -710,9 +789,18 @@ function currentWeekOffset() {
   return remaining.length ? 0 : 1;
 }
 
+function planSwitch() {
+  const opts = [['week', '📆 Week'], ['month', '🗓️ Month'], ['3mo', '3 months']];
+  return h('div', { class: 'seg', role: 'group', 'aria-label': 'Calendar view' }, opts.map(([id, label]) => h('button', {
+    class: 'seg-btn', 'aria-pressed': String(ui.planView === id),
+    onClick: () => { ui.planView = id; sfx.tap(); render(); },
+  }, label)));
+}
+
 function viewPlan() {
   const m = menu();
   if (!m) return loadingOrError();
+  if (ui.planView !== 'week') return viewCalendar();
   const t = todayKey();
   const off = currentWeekOffset();
   const monday = addDaysKey(weekKeyOf(t), off * 7);
@@ -720,21 +808,22 @@ function viewPlan() {
   const p = passInfo();
   const limit = state.settings.passLimit;
   const left = passesLeft(summary, limit);
-  const maxOff = 5;
+  const maxOff = maxWeekOffset();
 
   const nav = h('div', { class: 'week-nav' },
     h('button', { class: 'round-btn', 'aria-label': 'Previous week', disabled: off <= 0, onClick: () => { ui.weekOffset = off - 1; sfx.tap(); render(); } }, '◀'),
     h('div', { class: 'label' }, h('h1', {}, weekLabel(monday, t)), h('div', { class: 'muted small' }, `${prettyDate(monday)} – ${prettyDate(addDaysKey(monday, 4))}`)),
     h('button', { class: 'round-btn', 'aria-label': 'Next week', disabled: off >= maxOff, onClick: () => { ui.weekOffset = off + 1; sfx.tap(); render(); } }, '▶'));
 
-  const out = h('div', {}, nav);
+  const out = h('div', {}, planSwitch(), nav);
 
   if (!summary.hasMenu) {
     const allNoSchool = summary.days.every((d) => d.suggestion.status === 'noschool');
+    const b = allNoSchool ? breakOn(breaks(), summary.days[0].date) || breakOn(breaks(), summary.days[4].date) : null;
     add(out, h('div', { class: 'card empty stack' },
-      h('div', { class: 'big-emoji' }, allNoSchool ? '🏖️' : '🔮'),
-      h('h2', {}, allNoSchool ? 'No school this week!' : 'Menu not out yet'),
-      h('p', { class: 'muted' }, allNoSchool ? (summary.days[0].suggestion.label || 'Enjoy the break!') : 'The school hasn’t posted this week’s menu yet.')));
+      h('div', { class: 'big-emoji' }, b ? b.emoji : allNoSchool ? '🏖️' : '🔮'),
+      h('h2', {}, b ? `No school: ${b.name}!` : allNoSchool ? 'No school this week!' : 'Menu not out yet'),
+      h('p', { class: 'muted' }, allNoSchool ? (backText(b) || 'Enjoy the break!') : 'The school hasn’t posted this week’s menu yet.')));
     return out;
   }
 
@@ -757,6 +846,113 @@ function viewPlan() {
     add(bar, h('div', { class: 'card soft center' }, h('p', { class: 'muted' }, `Choose ${n} more day${n === 1 ? '' : 's'} to unlock the big reveal 🎁`)));
   }
   add(out, bar);
+  return out;
+}
+
+/* ============================================================
+ * View: Calendar (month, 3 months)
+ * ============================================================ */
+const CAL_MONTHS = 3; // the menu is downloaded to the end of the month after next
+
+function calendarContext() {
+  const m = menu();
+  const bk = backups();
+  return { menu: m, backups: bk, breaks: breaks(), pass: passInfo(bk), t: todayKey() };
+}
+
+/** One calendar cell's look: describeDay's kind/emoji plus a short word for the big month view. */
+function calendarDay(date, ctx) {
+  const day = ctx.menu?.days?.[date];
+  const res = resolveDay(suggestDay(day, state.ratings, ctx.backups), state.plan[date]);
+  const info = describeDay(res, day, { pass: ctx.pass, packItems: state.packItems, brk: breakOn(ctx.breaks, date) });
+  // A past day nobody picked: nothing left to choose, so don't flag it.
+  if (info.k === 'decide' && date < ctx.t) return { k: 'over', e: info.e, word: '', spoken: 'not picked' };
+  const word = { school: info.d, pack: 'Pack', decide: 'Choose!', noschool: info.d, unknown: '' }[info.k];
+  const spoken = { school: `school lunch, ${info.d}`, pack: 'pack lunch', decide: 'still to choose', noschool: `no school, ${info.d}`, unknown: 'menu not out yet' }[info.k];
+  return { k: info.k, e: info.k === 'unknown' ? '' : info.e, word, spoken };
+}
+
+function openWeekOf(date) {
+  ui.planView = 'week';
+  planWeekFor(date);
+  sfx.tap();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function monthCard(monthKey, ctx, { big }) {
+  const counts = { school: 0, pack: 0, decide: 0, noschool: 0 };
+  const thisMonday = weekKeyOf(ctx.t);
+  const cells = monthWeeks(monthKey).flat().map((date) => {
+    if (!date) return h('div', { class: 'cal-day blank', 'aria-hidden': 'true' });
+    const c = calendarDay(date, ctx);
+    if (counts[c.k] != null) counts[c.k] += 1;
+    const n = Number(date.slice(8));
+    const canOpen = c.k !== 'unknown' && c.k !== 'noschool' && date >= thisMonday;
+    return h(canOpen ? 'button' : 'div', {
+      class: `cal-day ${c.k} ${date < ctx.t ? 'past' : ''} ${date === ctx.t ? 'today' : ''}`,
+      'aria-label': `${dayName(date)} ${prettyDate(date)}: ${c.spoken}`,
+      onClick: canOpen ? () => openWeekOf(date) : null,
+    },
+    h('span', { class: 'num' }, String(n)),
+    h('span', { class: 'em', 'aria-hidden': 'true' }, c.e),
+    big && c.word ? h('span', { class: 'txt', 'aria-hidden': 'true' }, c.word) : null);
+  });
+  const [first, last] = [`${monthKey}-01`, `${monthKey}-31`];
+  const monthBreaks = ctx.breaks.filter((b) => b.end >= first && b.start <= last);
+  return h('div', { class: `card cal-month ${big ? 'big' : ''}` },
+    big ? null : h('h2', {}, monthLabel(monthKey, { short: true })),
+    h('div', { class: 'cal-grid' },
+      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => h('div', { class: 'cal-head', 'aria-hidden': 'true' }, big ? d : d[0])),
+      cells),
+    h('div', { class: 'cal-counts muted small' }, [
+      counts.school ? `🏫 ${counts.school} school` : null,
+      counts.pack ? `🎒 ${counts.pack} pack` : null,
+      counts.decide ? `🤔 ${counts.decide} to choose` : null,
+      counts.noschool ? `🎉 ${counts.noschool} off` : null,
+    ].filter(Boolean).join(' · ') || 'Menu not out yet'),
+    big && monthBreaks.length ? h('div', { class: 'stack' }, monthBreaks.map(breakRow)) : null);
+}
+
+function breakRow(b) {
+  return h('div', { class: 'break-row' },
+    h('span', { class: 'big-emoji', 'aria-hidden': 'true' }, b.emoji),
+    h('div', {}, h('strong', {}, b.name), h('div', { class: 'muted small' }, [breakSpan(b), backText(b)].filter(Boolean).join(' · '))));
+}
+
+function calendarLegend() {
+  return h('div', { class: 'cal-legend', 'aria-hidden': 'true' },
+    [['school', '🏫 School lunch'], ['pack', '🎒 Pack'], ['decide', '🤔 To choose'], ['noschool', '🎉 No school'], ['unknown', 'Menu not out yet']]
+      .map(([k, label]) => h('span', { class: `cal-key ${k}` }, label)));
+}
+
+function viewCalendar() {
+  const ctx = calendarContext();
+  const first = monthKeyOf(ctx.t);
+  const months = Array.from({ length: CAL_MONTHS }, (_, i) => addMonths(first, i));
+  const out = h('div', { class: 'stack-lg' }, planSwitch());
+
+  if (ui.planView === 'month') {
+    const i = Math.max(0, Math.min(CAL_MONTHS - 1, ui.calMonth));
+    const mk = months[i];
+    add(out,
+      h('div', { class: 'week-nav' },
+        h('button', { class: 'round-btn', 'aria-label': 'Previous month', disabled: i <= 0, onClick: () => { ui.calMonth = i - 1; sfx.tap(); render(); } }, '◀'),
+        h('div', { class: 'label' }, h('h1', {}, monthLabel(mk))),
+        h('button', { class: 'round-btn', 'aria-label': 'Next month', disabled: i >= CAL_MONTHS - 1, onClick: () => { ui.calMonth = i + 1; sfx.tap(); render(); } }, '▶')),
+      monthCard(mk, ctx, { big: true }),
+      calendarLegend(),
+      h('p', { class: 'muted small center' }, 'Tap a day to plan that week.'));
+    return out;
+  }
+
+  const lastDay = toKey(new Date(Number(months[2].slice(0, 4)), Number(months[2].slice(5)), 0));
+  const ahead = ctx.breaks.filter((b) => b.end >= ctx.t && b.start <= lastDay);
+  add(out,
+    h('div', { class: 'cal-three' }, months.map((mk) => monthCard(mk, ctx, { big: false }))),
+    calendarLegend(),
+    h('div', {}, h('div', { class: 'section-title' }, h('h2', {}, '🏖️ Breaks & days off')),
+      h('div', { class: 'card stack' }, ahead.length ? ahead.map(breakRow) : h('p', { class: 'muted' }, 'No days off in the menu so far.'))));
   return out;
 }
 
@@ -801,7 +997,7 @@ function dayCard(d, summary) {
   let schoolLabel = [h('span', { class: 'e' }, '🏫'), 'School'];
   if (s.reason === 'new') schoolLabel = [h('span', { class: 'e' }, '🌟'), 'Try it!'];
   else if (pass) schoolLabel = [h('span', { class: 'e' }, p.emoji), left > 0 || d.choice === 'school' ? 'Use pass' : 'No passes'];
-  const schoolDisabled = past || (pass && left <= 0 && d.choice !== 'school');
+  const schoolDisabled = past || s.reason === 'none' || (pass && left <= 0 && d.choice !== 'school');
 
   add(card, h('div', { class: 'choice-row' },
     h('button', { class: `choice school ${d.choice === 'school' ? 'on' : ''}`, 'aria-pressed': String(d.choice === 'school'), disabled: schoolDisabled,
@@ -831,7 +1027,7 @@ function viewRate() {
   const bk = backups();
   const onMenu = foodCatalog(m, bk, t);
   const known = new Set(onMenu.map((f) => f.key));
-  const old = Object.keys(state.ratings).filter((k) => !known.has(k) && state.foodInfo[k])
+  const old = Object.keys(state.ratings).filter((k) => !known.has(k) && state.foodInfo[k] && !state.settings.hiddenFoods?.[k])
     .map((k) => ({ key: k, name: state.foodInfo[k].name, img: state.foodInfo[k].img, count: 0, next: null, backup: bk.has(k) }));
   const all = [...onMenu, ...old];
   const rated = onMenu.filter((f) => state.ratings[f.key]).length;
@@ -888,7 +1084,7 @@ function viewBox() {
   const nav = h('div', { class: 'week-nav' },
     h('button', { class: 'round-btn', 'aria-label': 'Previous week', disabled: off <= 0, onClick: () => { ui.weekOffset = off - 1; render(); } }, '◀'),
     h('div', { class: 'label' }, h('h1', {}, 'Lunchboxes'), h('div', { class: 'muted small' }, weekLabel(monday, t))),
-    h('button', { class: 'round-btn', 'aria-label': 'Next week', disabled: off >= 5, onClick: () => { ui.weekOffset = off + 1; render(); } }, '▶'));
+    h('button', { class: 'round-btn', 'aria-label': 'Next week', disabled: off >= maxWeekOffset(), onClick: () => { ui.weekOffset = off + 1; render(); } }, '▶'));
 
   const out = h('div', {}, nav);
 
@@ -929,12 +1125,192 @@ function viewBox() {
 }
 
 /* ============================================================
+ * View: Stars & rewards (kid)
+ * ============================================================ */
+function ledgerLine(e) {
+  if (e.kind === 'try') return `🌟 Tried ${e.name}`;
+  if (e.kind === 'week') return `📅 Planned the week of ${prettyDate(e.week)}`;
+  if (e.kind === 'spend') return `${e.reward.emoji} ${e.reward.name}`;
+  return e.n > 0 ? '🎁 Bonus from a grown-up' : '➖ Taken away by a grown-up';
+}
+
+function starHistory(limit = 8) {
+  const recent = state.stars.slice(-limit).reverse();
+  if (!recent.length) return null;
+  return h('div', { class: 'star-history' }, recent.map((e) => h('div', { class: 'row' },
+    h('span', { class: 'grow' }, ledgerLine(e)),
+    h('span', { class: `amt ${e.n < 0 ? 'minus' : ''}` }, `${e.n > 0 ? '+' : '−'}${Math.abs(e.n)} ⭐`))));
+}
+
+function viewRewards() {
+  const s = state.settings;
+  const bal = starBalance(state.stars);
+  const owed = owedRewards(state.stars);
+  const ways = [
+    s.starsPerTry > 0 ? `🌟 Try a new food at school: +${s.starsPerTry}` : null,
+    s.starsPerWeek > 0 ? `📅 Plan a whole week: +${s.starsPerWeek}` : null,
+  ].filter(Boolean);
+  const rewards = [...state.rewards].sort((a, b) => a.cost - b.cost);
+  return h('div', { class: 'stack-lg' },
+    h('div', { class: 'row' }, h('button', { class: 'round-btn', 'aria-label': 'Back', onClick: () => history.back() }, '◀'), h('h1', {}, '⭐ My stars')),
+    h('div', { class: 'card star-bank center' },
+      h('div', { class: 'big-count' }, `⭐ ${bal}`),
+      h('p', { class: 'muted' }, bal === 1 ? 'star to spend' : 'stars to spend'),
+      ways.length ? h('div', { class: 'chips', style: { justifyContent: 'center', marginTop: '10px' } }, ways.map((w) => h('span', { class: 'chip' }, w))) : null),
+    owed.length ? h('div', { class: 'card stack owed' },
+      h('h2', {}, '🎁 Waiting for a grown-up'),
+      h('p', { class: 'muted small' }, 'Show this to a grown-up to get your reward!'),
+      h('div', { class: 'chips' }, owed.map((e) => h('span', { class: 'chip' }, e.reward.emoji, ' ', e.reward.name)))) : null,
+    h('div', {}, h('div', { class: 'section-title' }, h('h2', {}, '🎁 Rewards')),
+      rewards.length ? h('div', { class: 'reward-grid' }, rewards.map((r) => {
+        const can = bal >= r.cost;
+        return h('div', { class: `card reward-card ${can ? 'can' : ''}` },
+          h('div', { class: 'reward-big', 'aria-hidden': 'true' }, r.emoji),
+          h('div', { class: 'rname' }, r.name),
+          h('div', { class: 'progress', role: 'progressbar', 'aria-label': `${Math.min(bal, r.cost)} of ${r.cost} stars`,
+            'aria-valuemin': '0', 'aria-valuemax': String(r.cost), 'aria-valuenow': String(Math.min(bal, r.cost)) },
+          h('div', { style: { width: `${Math.min(100, (bal / r.cost) * 100)}%` } })),
+          h('button', { class: `btn ${can ? 'yellow' : 'ghost'} block`, disabled: !can, onClick: () => { sfx.tap(); openModal({ type: 'reward', reward: r }); } },
+            can ? `Get it! ⭐ ${r.cost}` : `⭐ ${r.cost - bal} more`));
+      })) : h('div', { class: 'card empty' }, h('p', { class: 'muted' }, 'No rewards yet. Ask a grown-up to add some!'))),
+    state.stars.length ? h('div', {}, h('div', { class: 'section-title' }, h('h2', {}, 'Recent stars')), h('div', { class: 'card' }, starHistory())) : null);
+}
+
+/** Grown-ups: what earns stars, the rewards list, rewards to hand over. */
+function starsSettings() {
+  const s = state.settings;
+  const t = todayKey();
+  const bal = starBalance(state.stars);
+  const owed = owedRewards(state.stars);
+  const setNum = (k) => (v) => commit((st) => { st.settings[k] = v; }, { reschedule: false });
+  const gift = (n) => commit((st) => { st.stars = giftStars(st.stars, { n, date: t }).ledger; }, { reschedule: false });
+  const newEmoji = h('input', { class: 'input emoji-input', value: '🎁', maxlength: '8', 'aria-label': 'New reward emoji' });
+  const newName = h('input', { class: 'input', placeholder: 'e.g. Choose the weekend outing', maxlength: '30', 'aria-label': 'New reward' });
+  const newCost = h('input', { class: 'input cost-input', type: 'number', min: '1', max: '99', value: '10', 'aria-label': 'New reward cost in stars' });
+  const costInput = (v) => h('input', { class: 'input cost-input', type: 'number', min: '1', max: '99', value: String(v), 'aria-label': 'Cost in stars' });
+  const cost = (v, fallback) => Math.max(1, Math.min(99, Math.round(Number(v)) || fallback));
+
+  return h('div', { class: 'card stack' },
+    h('h2', {}, '⭐ Stars & rewards'),
+    h('p', { class: 'muted small' }, 'Your kid earns stars for trying new foods and planning the week, then spends them on rewards you choose. Reward the trying, not how much gets eaten or picking school lunch, and keep rewards non-food: that’s what helps kids come to like new foods.'),
+    owed.length ? h('div', { class: 'owed-list' },
+      h('div', { class: 'label' }, '🎁 Rewards to hand over'),
+      owed.map((e) => h('div', { class: 'setting-row' },
+        h('div', { class: 'grow' }, h('strong', {}, `${e.reward.emoji} ${e.reward.name}`), h('div', { class: 'muted small' }, `Picked ${prettyDate(e.date)} · ⭐ ${-e.n}`)),
+        h('button', { class: 'btn small school', onClick: () => commit((st) => { st.stars = markGiven(st.stars, e.id); }, { reschedule: false }) }, '✅ Given'),
+        h('button', { class: 'btn small ghost', onClick: () => {
+          if (!confirm(`Undo ${e.reward.name}? The ${-e.n} stars go back.`)) return;
+          commit((st) => { st.stars = refund(st.stars, e.id); }, { reschedule: false });
+        } }, '↩️ Undo')))) : null,
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, `Balance: ⭐ ${bal}`), h('div', { class: 'muted small' }, 'Give a bonus star, or take one away')),
+      stepper(bal, (v) => gift(v - bal), { min: 0, max: 999, label: 'stars' })),
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, '🌟 Trying a new food'), h('div', { class: 'muted small' }, 'Stars per food, after your kid says how it was. 0 = off')),
+      stepper(s.starsPerTry, setNum('starsPerTry'), { min: 0, max: 10, label: 'stars for trying a food' })),
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, '📅 Planning a whole week'), h('div', { class: 'muted small' }, 'Stars when every day is picked and the week is revealed. 0 = off')),
+      stepper(s.starsPerWeek, setNum('starsPerWeek'), { min: 0, max: 10, label: 'stars for planning a week' })),
+    h('div', { class: 'label' }, 'Rewards'),
+    h('div', {}, state.rewards.map((r) => editableRow({
+      id: `reward:${r.id}`, emoji: r.emoji, name: r.name, info: `⭐ ${r.cost}`, label: 'Reward',
+      editor: () => costInput(r.cost),
+      onSave: ({ emoji, name, extra }) => commit((st) => {
+        st.rewards = st.rewards.map((x) => (x.id === r.id ? { ...x, emoji, name, cost: cost(extra, x.cost) } : x));
+      }, { reschedule: false }),
+      onRemove: () => commit((st) => { st.rewards = st.rewards.filter((x) => x.id !== r.id); }, { reschedule: false }),
+    }))),
+    h('div', { class: 'label' }, 'Add a reward'),
+    h('div', { class: 'row wrap' }, newEmoji, h('div', { style: { flex: 1, minWidth: '160px' } }, newName), newCost,
+      h('button', { class: 'btn small', onClick: () => {
+        const name = newName.value.trim();
+        if (!name) return;
+        commit((st) => {
+          st.rewards.push({ id: `r${Date.now().toString(36)}`, emoji: newEmoji.value.trim() || '🎁', name, cost: cost(newCost.value, 10) });
+        }, { reschedule: false });
+        toast(`Added ${name}`);
+      } }, '+ Add')),
+    state.stars.length ? h('details', {}, h('summary', { class: 'muted small' }, 'Star history'), starHistory(30)) : null);
+}
+
+/* ============================================================
  * View: Grown-ups (settings)
  * ============================================================ */
 function toggle(checked, onChange, label) {
   return h('label', { class: 'switch' },
     h('input', { type: 'checkbox', checked, 'aria-label': label, onChange: (e) => onChange(e.target.checked) }),
     h('span', { class: 'track' }));
+}
+
+function stepper(value, onChange, { min = 0, max = 10, label }) {
+  return h('div', { class: 'stepper' },
+    h('button', { 'aria-label': `Less: ${label}`, disabled: value <= min, onClick: () => onChange(Math.max(min, value - 1)) }, '−'),
+    h('span', { class: 'val', 'aria-live': 'polite' }, String(value)),
+    h('button', { 'aria-label': `More: ${label}`, disabled: value >= max, onClick: () => onChange(Math.min(max, value + 1)) }, '+'));
+}
+
+/**
+ * One editable row of a grown-up list (lunchbox foods, rewards): emoji + name + one extra field.
+ * Shows the item with ✏️ and 🗑️; ✏️ turns it into inputs in place.
+ */
+function editableRow({ id, emoji, name, info, editor, onSave, onRemove, label }) {
+  if (ui.editing !== id) {
+    return h('div', { class: 'item-edit' },
+      h('span', { class: 'em', 'aria-hidden': 'true' }, emoji), h('span', { class: 'nm' }, name),
+      info ? h('span', { class: 'muted small' }, info) : null,
+      h('button', { class: 'icon-btn', 'aria-label': `Edit ${name}`, onClick: () => { ui.editing = id; render(); } }, '✏️'),
+      h('button', { class: 'icon-btn', 'aria-label': `Remove ${name}`, onClick: onRemove }, '🗑️'));
+  }
+  const em = h('input', { class: 'input emoji-input', value: emoji, maxlength: '8', 'aria-label': `${label} emoji` });
+  const nm = h('input', { class: 'input', value: name, maxlength: '30', 'aria-label': `${label} name` });
+  const extra = editor?.();
+  const save = () => {
+    const newName = nm.value.trim();
+    if (!newName) return;
+    ui.editing = null;
+    onSave({ emoji: em.value.trim() || emoji, name: newName, extra: extra?.value });
+  };
+  nm.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+  setTimeout(() => nm.focus(), 0);
+  return h('div', { class: 'item-edit editing' },
+    em, h('div', { class: 'grow' }, nm), extra,
+    h('button', { class: 'btn small', onClick: save }, 'Save'),
+    h('button', { class: 'linkbtn', onClick: () => { ui.editing = null; render(); } }, 'Cancel'));
+}
+
+/**
+ * Grown-up-only foods (setup step and Grown-ups). MealViewer's data doesn't say which entrées only
+ * adults can get, so a grown-up hides them by hand.
+ */
+function hiddenFoodsSettings({ heading = true } = {}) {
+  const hidden = state.settings.hiddenFoods || {};
+  const onMenu = foodCatalog(state.menuCache);
+  const known = new Set(onMenu.map((f) => f.key));
+  // Hidden foods that have left the menu stay listed, so they can be shown again.
+  const gone = Object.keys(hidden).filter((k) => !known.has(k))
+    .map((k) => ({ key: k, name: state.foodInfo[k]?.name || k, img: state.foodInfo[k]?.img || null, count: 0 }));
+  const all = [...onMenu, ...gone].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const shown = all.filter((f, i) => ui.showAllHidden || hidden[f.key] || i < 6);
+  const setHidden = (key, on) => commit((st) => {
+    const o = { ...st.settings.hiddenFoods };
+    if (on) o[key] = true;
+    else delete o[key];
+    st.settings.hiddenFoods = o;
+  });
+  return h('div', { class: 'stack' },
+    heading ? h('h2', {}, '🙈 Grown-up-only foods') : null,
+    h('p', { class: 'muted small' }, 'Some school menus list entrées only adults can get (often a chef salad). The menu data doesn’t say which ones, so hide them here and LunchPack won’t show or suggest them.'),
+    h('div', {}, shown.map((f) => h('div', { class: `setting-row compact ${hidden[f.key] ? 'is-hidden' : ''}` },
+      foodPic(f, 'food-thumb'),
+      h('div', { class: 'grow' }, h('strong', {}, f.name),
+        h('div', { class: 'muted small' }, hidden[f.key] ? '🙈 Hidden from your kid' : `Served ${f.count}× in the loaded menu`)),
+      h('button', {
+        class: `btn small ${hidden[f.key] ? '' : 'ghost'}`, 'aria-pressed': String(!!hidden[f.key]),
+        'aria-label': hidden[f.key] ? `Show ${f.name} again` : `Hide ${f.name}`,
+        onClick: () => setHidden(f.key, !hidden[f.key]),
+      }, hidden[f.key] ? '👀 Show again' : '🙈 Hide')))),
+    all.length > 6 ? h('button', { class: 'linkbtn', onClick: () => { ui.showAllHidden = !ui.showAllHidden; render(); } },
+      ui.showAllHidden ? 'Show fewer' : `Show all ${all.length} foods`) : null);
 }
 
 /** Every-day foods + weekly passes (setup step and Grown-ups). */
@@ -982,7 +1358,11 @@ function reminderSettings() {
       h('select', { class: 'input', style: { width: 'auto' }, 'aria-label': 'Planning day', onChange: (e) => setR({ nudgeDay: Number(e.target.value) }) },
         DAYS.map((d, i) => h('option', { value: String(i), selected: Number(r.nudgeDay) === i }, d))),
       h('input', { type: 'time', class: 'input', value: r.nudgeTime, 'aria-label': 'Planning reminder time', onChange: (e) => setR({ nudgeTime: e.target.value || '17:00' }) }),
-      toggle(r.weeklyNudge, (on) => setR({ weeklyNudge: on }), 'Weekly planning reminder')));
+      toggle(r.weeklyNudge, (on) => setR({ weeklyNudge: on }), 'Weekly planning reminder')),
+    h('div', { class: 'setting-row' },
+      h('div', { class: 'grow' }, h('strong', {}, 'Days off'),
+        h('div', { class: 'muted small' }, '“No school tomorrow!” before a holiday or break, “Back to school tomorrow!” after a break. Sent at the pack-day time. Skips planning reminders for weeks with no school.')),
+      toggle(r.daysOff, (on) => setR({ daysOff: on }), 'Day-off reminders')));
 }
 
 /** Replace everything with a pasted backup (setup screen and Grown-ups). */
@@ -1040,20 +1420,28 @@ function viewGrownups() {
       onClick: () => commit((st) => { st.settings.avatar = a; }, { reschedule: false }),
     }, a)))));
 
+  add(out, h('div', { class: 'card' }, hiddenFoodsSettings()));
   add(out, h('div', { class: 'card' }, passesSettings()));
+  add(out, starsSettings());
 
   // Lunchbox list
   const newName = h('input', { class: 'input', placeholder: 'e.g. Turkey roll-ups', maxlength: '30', 'aria-label': 'New lunchbox item' });
-  const newEmoji = h('input', { class: 'input', value: '🥗', maxlength: '4', style: { width: '70px', textAlign: 'center', fontSize: '24px' }, 'aria-label': 'Emoji' });
+  const newEmoji = h('input', { class: 'input emoji-input', value: '🥗', maxlength: '8', 'aria-label': 'Emoji' });
   const newCat = h('select', { class: 'input', style: { width: 'auto' }, 'aria-label': 'Category' }, PACK_CATEGORIES.map((c) => h('option', { value: c.id }, c.label)));
   add(out, h('div', { class: 'card stack' },
     h('h2', {}, '🎒 Lunchbox list'),
-    h('p', { class: 'muted small' }, 'Foods you keep at home. Your kid picks from these on pack days.'),
+    h('p', { class: 'muted small' }, 'Foods you keep at home. Your kid picks from these on pack days. Tap ✏️ to rename one or change its emoji or group.'),
     ...PACK_CATEGORIES.map((c) => h('div', {},
       h('div', { class: 'label' }, `${c.emoji} ${c.label}`),
-      state.packItems.filter((i) => i.cat === c.id).map((i) => h('div', { class: 'item-edit' },
-        h('span', { class: 'em' }, i.emoji), h('span', { class: 'nm' }, i.name),
-        h('button', { class: 'icon-btn', 'aria-label': `Remove ${i.name}`, onClick: () => commit((st) => { st.packItems = st.packItems.filter((x) => x.id !== i.id); }) }, '🗑️'))))),
+      state.packItems.filter((i) => i.cat === c.id).map((i) => editableRow({
+        id: `pack:${i.id}`, emoji: i.emoji, name: i.name, label: 'Lunchbox item',
+        editor: () => h('select', { class: 'input', style: { width: 'auto' }, 'aria-label': 'Category' },
+          PACK_CATEGORIES.map((pc) => h('option', { value: pc.id, selected: pc.id === i.cat }, pc.label))),
+        onSave: ({ emoji, name, extra }) => commit((st) => {
+          st.packItems = st.packItems.map((x) => (x.id === i.id ? { ...x, emoji, name, cat: extra || x.cat } : x));
+        }),
+        onRemove: () => commit((st) => { st.packItems = st.packItems.filter((x) => x.id !== i.id); }),
+      })))),
     h('div', { class: 'label' }, 'Add an item'),
     h('div', { class: 'row wrap' }, newEmoji, h('div', { style: { flex: 1, minWidth: '160px' } }, newName), newCat,
       h('button', { class: 'btn small', onClick: () => {
@@ -1137,7 +1525,7 @@ function renderModal() {
     fill(root, revealOverlay(m.monday));
     return;
   }
-  const content = m.type === 'food' ? foodModal(m.food) : packModal(m.date);
+  const content = m.type === 'food' ? foodModal(m.food) : m.type === 'reward' ? rewardModal(m.reward) : packModal(m.date);
   const backdrop = h('div', { class: 'modal-backdrop', onClick: (e) => { if (e.target === backdrop) closeModal(); } },
     h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, content));
   fill(root, backdrop);
@@ -1204,6 +1592,25 @@ function packModal(date) {
     } }, 'Done ✓'));
 }
 
+function rewardModal(reward) {
+  const bal = starBalance(state.stars);
+  return h('div', { class: 'stack center' },
+    h('div', { class: 'modal-head' }, h('h2', {}, 'Get this reward?'), h('button', { class: 'round-btn', 'aria-label': 'Close', onClick: closeModal }, '✕')),
+    h('div', { class: 'reward-big', 'aria-hidden': 'true' }, reward.emoji),
+    h('h2', {}, reward.name),
+    h('p', { class: 'muted' }, `It costs ⭐ ${reward.cost}. You’ll have ⭐ ${bal - reward.cost} left.`),
+    h('button', { class: 'btn yellow big block', onClick: () => {
+      const res = spendStars(state.stars, reward, todayKey());
+      if (!res.ok) { sfx.oops(); toast('Not enough stars yet!'); closeModal(); return; }
+      commit((st) => { st.stars = res.ledger; });
+      closeModal();
+      sfx.fanfare();
+      confetti({ count: 160 });
+      setTimeout(() => toast(`Show a grown-up to get ${reward.emoji} ${reward.name}! 🎁`), 300);
+    } }, 'Yes, get it! 🎉'),
+    h('button', { class: 'linkbtn', onClick: closeModal }, 'Not now'));
+}
+
 function revealOverlay(monday) {
   const summary = weekSummary({ mondayKey: monday, menu: menu(), ratings: state.ratings, backups: backups(), plan: state.plan });
   const name = state.settings.kidName;
@@ -1230,11 +1637,18 @@ function revealOverlay(monday) {
   const step = reduced ? 0 : 650;
   cards.forEach((c, i) => setTimeout(() => { c.classList.add('flipped'); sfx.flip(); }, 600 + i * step));
   setTimeout(() => {
+    let earned = null;
+    commit((s) => {
+      s.revealed[monday] = true;
+      const res = earnWeek(s.stars, { week: monday, date: todayKey() }, s.settings.starsPerWeek);
+      s.stars = res.ledger;
+      earned = res.entry;
+    }, { reschedule: false, rerender: false });
+    if (earned) add(sumEl, h('div', { class: 'earned' }, `+${earned.n} ⭐ for planning your week!`));
     sumEl.classList.add('show');
     closeBtn.style.opacity = 1;
     confetti({ count: 180 });
     sfx.fanfare();
-    commit((s) => { s.revealed[monday] = true; }, { reschedule: false, rerender: false });
   }, 600 + cards.length * step + 300);
   return el;
 }
@@ -1250,7 +1664,7 @@ function render() {
   let view;
   if (inSetup()) view = viewOnboarding();
   else {
-    view = ({ today: viewToday, plan: viewPlan, rate: viewRate, box: viewBox, grownups: viewGrownups }[ui.tab] || viewToday)();
+    view = ({ today: viewToday, plan: viewPlan, rate: viewRate, box: viewBox, grownups: viewGrownups, rewards: viewRewards }[ui.tab] || viewToday)();
   }
   fill(main, view);
   window.scrollTo(0, y);
@@ -1261,7 +1675,7 @@ function render() {
  * ============================================================ */
 function boot() {
   const tab = (location.hash || '').slice(1);
-  if (TABS.some((t) => t.id === tab)) ui.tab = tab;
+  if (isRoute(tab)) ui.tab = tab;
   if (ui.tab !== 'today') {
     // Make the Android back button return to Today first.
     history.replaceState({ lp: 'tab' }, '', '#today');

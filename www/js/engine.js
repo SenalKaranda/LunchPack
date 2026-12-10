@@ -9,6 +9,21 @@ export const NOPE = 'nope';
 export const RATING_ORDER = { [LOVE]: 3, [OKAY]: 2, [NOPE]: 1 };
 
 /**
+ * The menu without the foods grown-ups hid (e.g. entrées only adults can get).
+ * hidden: { foodKey: true }. Returns the same menu object when nothing is hidden.
+ */
+export function withoutHidden(menu, hidden = {}) {
+  const keys = Object.keys(hidden || {}).filter((k) => hidden[k]);
+  if (!menu?.days || !keys.length) return menu;
+  const set = new Set(keys);
+  const days = {};
+  for (const [date, day] of Object.entries(menu.days)) {
+    days[date] = day.noSchool ? day : { ...day, entrees: day.entrees.filter((e) => !set.has(e.key)) };
+  }
+  return { ...menu, days };
+}
+
+/**
  * Items served on most school days (e.g. Cheese Pizza) are "backup" items.
  * They only make a day a school-lunch day by spending a limited weekly pass.
  */
@@ -48,11 +63,14 @@ function bestOf(foods, ratings) {
 /**
  * Suggest what to do for one day.
  * status: 'unknown' (no menu yet) | 'noschool' | 'school' | 'pack' | 'decide'
- * reason: 'love' | 'new' | 'okay' | 'nope'
+ * reason: 'love' | 'new' | 'okay' | 'nope' | 'none' (no kids' entrée left after hiding grown-up foods)
  */
 export function suggestDay(day, ratings = {}, backups = new Set()) {
   if (!day) return { status: 'unknown' };
   if (day.noSchool) return { status: 'noschool', label: day.label };
+  if (!day.entrees.length) {
+    return { status: 'pack', reason: 'none', specials: [], backups: [], loved: [], okay: [], nope: [], fresh: [], backupOption: null, star: null };
+  }
 
   const specials = day.entrees.filter((e) => !backups.has(e.key));
   const backupFoods = day.entrees.filter((e) => backups.has(e.key));
@@ -117,6 +135,7 @@ export function makeChoice({ choice, suggestion, left, previous }) {
   const entry = { ...(previous || {}), choice };
   delete entry.viaPass;
   if (choice === 'school') {
+    if (suggestion.reason === 'none') return { ok: false, why: 'no-food' };
     if (needsPass(suggestion) && left <= 0) return { ok: false, why: 'no-passes' };
     entry.tryNew = suggestion.reason === 'new' ? suggestion.fresh.map((f) => f.key) : [];
   } else {

@@ -29,3 +29,21 @@ test('restoring an old backup skips setup; a new backup keeps its flag', () => {
   s.settings.setupDone = true;
   assert.equal(importState(exportState(s)).settings.setupDone, true);
 });
+
+test('older data: day-off reminders follow the other reminders; tried foods become stars', () => {
+  const on = { settings: { schoolId: 'S', reminders: { packEvening: true, weeklyNudge: false } }, ratings: {} };
+  assert.equal(loadState(memory(on)).settings.reminders.daysOff, true);
+  const off = { settings: { schoolId: 'S', reminders: { packEvening: false, weeklyNudge: false } }, ratings: {} };
+  assert.equal(loadState(memory(off)).settings.reminders.daysOff, false);
+  const tried = { settings: { schoolId: 'S' }, ratings: {}, tasted: [{ key: 'tacos', date: '2026-12-01', rating: 'love' }] };
+  const st = loadState(memory(tried));
+  assert.equal(st.stars.length, 1);
+  assert.equal(st.stars[0].n, 3);
+  assert.equal(st.rewards.length, 4);
+  assert.deepEqual(st.settings.hiddenFoods, {});
+});
+
+test('a saved star ledger is kept as is', () => {
+  const s = { settings: { schoolId: 'S' }, ratings: {}, tasted: [{ key: 'tacos', date: 'd' }], stars: [] };
+  assert.equal(loadState(memory(s)).stars.length, 0);
+});

@@ -9,7 +9,7 @@
 //     .item_Name, .item_Name_Line_2, .item_Type ("Entrée (Choose 1)", "Vegetables", ...),
 //     .description, .imageFileName
 
-import { addDays, toMealViewerDate, isWeekend } from './dates.js';
+import { addDays, toMealViewerDate, isWeekend, startOfWeek, toKey, DAY_MS } from './dates.js';
 
 export const API_BASE = 'https://api.mealviewer.com/api/v4/school';
 export const CDN_BASE = 'https://custcdn.mealviewer.com';
@@ -130,6 +130,19 @@ export function normalizeMenu(raw) {
     logo: logoUrl(loc?.schoolSettings?.schoolLogo),
     days,
   };
+}
+
+/**
+ * Which days to download: from last week's Monday (or the 1st of this month, if earlier) to the end of
+ * the month after next. Last week keeps Monday's "how was it?" prompts working; three months feed the
+ * calendar. About 160 KB compressed for three months.
+ */
+export function menuRange(now = new Date()) {
+  const lastMonday = addDays(startOfWeek(now), -7);
+  const firstOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  const start = firstOfMonth < lastMonday ? firstOfMonth : lastMonday;
+  const end = new Date(now.getFullYear(), now.getMonth() + 3, 0);
+  return { start, end, startKey: toKey(start), endKey: toKey(end), numDays: Math.round((end - start) / DAY_MS) + 1 };
 }
 
 export function menuUrl(schoolId, start, end) {

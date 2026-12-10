@@ -94,3 +94,55 @@ export function atTime(key, hhmm) {
   d.setHours(h, m, 0, 0);
   return d;
 }
+
+/** The weekday (Mon–Fri) after / before a date key. */
+export function nextWeekdayKey(key) {
+  let k = addDaysKey(key, 1);
+  while (isWeekend(k)) k = addDaysKey(k, 1);
+  return k;
+}
+export function prevWeekdayKey(key) {
+  let k = addDaysKey(key, -1);
+  while (isWeekend(k)) k = addDaysKey(k, -1);
+  return k;
+}
+
+/** Whole days from key a to key b (b later = positive). */
+export function daysBetween(a, b) {
+  return Math.round((fromKey(b) - fromKey(a)) / DAY_MS);
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "2026-12-09" -> "2026-12" */
+export function monthKeyOf(key) {
+  return key.slice(0, 7);
+}
+
+export function addMonths(monthKey, n) {
+  const [y, m] = monthKey.split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+}
+
+/** "2026-12" -> "December 2026" (or just "December" with short: true) */
+export function monthLabel(monthKey, { short = false } = {}) {
+  const [y, m] = monthKey.split('-').map(Number);
+  return short ? MONTH_NAMES[m - 1] : `${MONTH_NAMES[m - 1]} ${y}`;
+}
+
+/**
+ * School-week rows for a month calendar: each row is [Mon..Fri] date keys,
+ * with null for days that belong to the month before or after.
+ */
+export function monthWeeks(monthKey) {
+  const [y, m] = monthKey.split('-').map(Number);
+  const first = toKey(new Date(y, m - 1, 1));
+  const last = toKey(new Date(y, m, 0));
+  const rows = [];
+  for (let mon = weekKeyOf(first); mon <= last; mon = addDaysKey(mon, 7)) {
+    const row = weekdaysOf(mon).map((k) => (k >= first && k <= last ? k : null));
+    if (row.some(Boolean)) rows.push(row);
+  }
+  return rows;
+}

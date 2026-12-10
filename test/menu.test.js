@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeMenu, parseSchoolId, foodKey, fetchMenu, SchoolNotFoundError, menuUrl } from '../www/js/menu.js';
+import { normalizeMenu, parseSchoolId, foodKey, fetchMenu, SchoolNotFoundError, menuUrl, menuRange } from '../www/js/menu.js';
+import { monthWeeks, addMonths, monthLabel, nextWeekdayKey, prevWeekdayKey } from '../www/js/dates.js';
 
 const raw = JSON.parse(readFileSync(new URL('./fixtures/menu-dec-jan.json', import.meta.url)));
 const menu = normalizeMenu(raw);
@@ -71,4 +72,28 @@ test('fetchMenu normalizes a good response', async () => {
   const m = await fetchMenu('Sample', new Date(2026, 11, 7), 5, fakeFetch);
   assert.equal(m.schoolName, 'Sample Elementary School');
   assert.ok(m.days['2026-12-09']);
+});
+
+test('menu range: last week through the end of the month after next', () => {
+  const r = menuRange(new Date(2026, 11, 9, 10)); // Wed Dec 9
+  assert.equal(r.startKey, '2026-11-30'); // last week's Monday (before Dec 1)
+  assert.equal(r.endKey, '2027-02-28');
+  assert.equal(r.numDays, 91);
+  const late = menuRange(new Date(2026, 11, 28, 10)); // Mon Dec 28: Dec 1 is earlier than last Monday
+  assert.equal(late.startKey, '2026-12-01');
+  assert.equal(late.endKey, '2027-02-28');
+});
+
+test('month calendar rows are Mon-Fri with blanks outside the month', () => {
+  const dec = monthWeeks('2026-12');
+  assert.deepEqual(dec[0], [null, '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']); // Dec 1 is a Tuesday
+  assert.deepEqual(dec[dec.length - 1], ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', null]);
+  assert.equal(dec.length, 5);
+  // A month starting on a Saturday doesn't get an empty first row.
+  assert.equal(monthWeeks('2026-08')[0][0], '2026-08-03');
+  assert.equal(addMonths('2026-12', 1), '2027-01');
+  assert.equal(addMonths('2027-01', -1), '2026-12');
+  assert.equal(monthLabel('2027-02'), 'February 2027');
+  assert.equal(nextWeekdayKey('2026-12-18'), '2026-12-21');
+  assert.equal(prevWeekdayKey('2026-12-21'), '2026-12-18');
 });

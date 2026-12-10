@@ -5,7 +5,8 @@
 // right even if the app isn't opened for days.
 
 import { toKey, addDaysKey, isWeekend } from './dates.js';
-import { suggestDay, resolveDay, backupSet } from './engine.js';
+import { suggestDay, resolveDay, backupSet, withoutHidden } from './engine.js';
+import { findBreaks, breakOn, breakName, breakEmoji, backText } from './breaks.js';
 import { foodEmoji, passInfo, lunchboxText, schoolMeal } from './labels.js';
 import { nativePlugin } from './native.js';
 
@@ -14,10 +15,14 @@ export const WIDGET_VERSION = 1;
 /**
  * One widget line-up for a day: { k: kind, e: emoji, t: title, d: detail, x: extra line }.
  * kind is school | pack | decide | noschool | unknown (it picks the widget's colour).
+ * brk: the break this day falls in (breaks.js), for "Winter Break · Back to school Tue Jan 5".
  */
-export function describeDay(res, day, { pass, packItems }) {
+export function describeDay(res, day, { pass, packItems, brk = null }) {
   const s = res.suggestion;
-  if (s.status === 'noschool') return { k: 'noschool', e: '🎉', t: 'No school!', d: s.label || 'Enjoy your day off!', x: '' };
+  if (s.status === 'noschool') {
+    const name = brk?.name || (s.label ? breakName(s.label) : 'Enjoy your day off!');
+    return { k: 'noschool', e: brk?.emoji || breakEmoji(name), t: 'No school!', d: name, x: backText(brk) };
+  }
   if (s.status === 'unknown') return { k: 'unknown', e: '🔮', t: 'No menu yet', d: 'Check back soon!', x: '' };
   if (res.choice === 'school') {
     const food = schoolMeal(res, day);
@@ -40,18 +45,20 @@ export function describeDay(res, day, { pass, packItems }) {
 }
 
 /** Snapshot for the widget: every weekday from today for `horizonDays` days. Pure. */
-export function buildWidgetSnapshot(state, menu, now = new Date(), horizonDays = 42) {
+export function buildWidgetSnapshot(state, rawMenu, now = new Date(), horizonDays = 42) {
   const days = {};
-  if (!state.settings.schoolId || !menu) return { v: WIDGET_VERSION, days };
+  if (!state.settings.schoolId || !rawMenu) return { v: WIDGET_VERSION, days };
+  const menu = withoutHidden(rawMenu, state.settings.hiddenFoods);
   const today = toKey(now);
   const backups = backupSet(menu, state.settings.backupOverrides);
+  const breaks = findBreaks(menu);
   const ctx = { pass: passInfo(backups), packItems: state.packItems };
   for (let i = 0; i <= horizonDays; i++) {
     const date = addDaysKey(today, i);
     if (isWeekend(date)) continue;
     const day = menu.days?.[date];
     const res = resolveDay(suggestDay(day, state.ratings, backups), state.plan[date]);
-    days[date] = describeDay(res, day, ctx);
+    days[date] = describeDay(res, day, { ...ctx, brk: breakOn(breaks, date) });
   }
   return { v: WIDGET_VERSION, days };
 }

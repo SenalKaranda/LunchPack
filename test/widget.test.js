@@ -106,3 +106,20 @@ test('on Android it sends the snapshot as JSON, and skips unchanged snapshots', 
   assert.match(res.reason, /not implemented/);
   delete globalThis.capacitorExports;
 });
+
+test('days off show the break name and when school is back', () => {
+  const snap = buildWidgetSnapshot(stateWith(), menu, new Date(2026, 11, 17, 16, 0), 30);
+  assert.deepEqual(snap.days['2026-12-18'], { k: 'noschool', e: '❄️', t: 'No school!', d: 'Winter Break', x: 'Back to school Tue Jan 5' });
+  assert.deepEqual(snap.days['2027-01-04'], { k: 'noschool', e: '❄️', t: 'No school!', d: 'Winter Break', x: 'Back to school Tue Jan 5' });
+  const mlk = buildWidgetSnapshot(stateWith(), menu, new Date(2027, 0, 15, 16, 0), 5).days['2027-01-18'];
+  assert.deepEqual(mlk, { k: 'noschool', e: '🎉', t: 'No school!', d: 'MLK Jr. Holiday', x: 'Back to school Tue Jan 19' });
+});
+
+test('hidden foods never show on the widget', () => {
+  const s = stateWith({ ratings: { 'chef salad': 'love' } });
+  const day = Object.keys(menu.days).find((k) => k >= '2026-12-09' && menu.days[k].entrees.some((e) => e.key === 'chef salad'));
+  const now = new Date(2026, 11, 9, 7, 0);
+  assert.match(buildWidgetSnapshot(s, menu, now).days[day].d, /Chef Salad/i);
+  s.settings.hiddenFoods = { 'chef salad': true };
+  assert.doesNotMatch(buildWidgetSnapshot(s, menu, now).days[day].d, /Chef Salad/i);
+});

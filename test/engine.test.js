@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { normalizeMenu } from '../www/js/menu.js';
 import {
   detectEverydayItems, backupSet, suggestDay, resolveDay, makeChoice, passesLeft,
-  weekSummary, shoppingList, pendingTastePrompts, foodCatalog,
+  weekSummary, shoppingList, pendingTastePrompts, foodCatalog, withoutHidden,
 } from '../www/js/engine.js';
 import { DEFAULT_PACK_ITEMS } from '../www/js/store.js';
 
@@ -147,4 +147,33 @@ test('food catalog lists each entree once with next date', () => {
   assert.equal(cat.find((f) => f.key === 'chicken tenders with dinner roll').next, '2026-12-14');
   assert.equal(cat.find((f) => f.key === 'popcorn chicken smackers').next, null, 'not served again in range');
   assert.equal(new Set(cat.map((f) => f.key)).size, cat.length);
+});
+
+test('hidden grown-up foods disappear from every day, the catalog and the every-day detection', () => {
+  const hidden = withoutHidden(menu, { 'chef salad': true });
+  assert.ok(Object.values(hidden.days).every((d) => !d.entrees.some((e) => e.key === 'chef salad')));
+  assert.ok(Object.values(menu.days).some((d) => d.entrees.some((e) => e.key === 'chef salad')), 'the original menu is untouched');
+  assert.ok(!foodCatalog(hidden).some((f) => f.key === 'chef salad'));
+  assert.ok(detectEverydayItems(hidden).has('cheese pizza'));
+  assert.equal(withoutHidden(menu, {}), menu);
+  assert.equal(withoutHidden(menu, { 'chef salad': false }), menu);
+  assert.equal(withoutHidden(null, { x: true }), null);
+});
+
+test('a day whose only entrées are hidden is a pack day, and school lunch cannot be picked', () => {
+  const day = { date: '2026-12-09', noSchool: false, entrees: [{ key: 'chef salad', name: 'Chef Salad' }], sides: [] };
+  const only = withoutHidden({ days: { [day.date]: day } }, { 'chef salad': true }).days[day.date];
+  const s = suggestDay(only, { 'chef salad': 'love' }, new Set());
+  assert.equal(s.status, 'pack');
+  assert.equal(s.reason, 'none');
+  assert.equal(resolveDay(s, null).choice, 'pack');
+  assert.deepEqual(makeChoice({ choice: 'school', suggestion: s, left: 5 }), { ok: false, why: 'no-food' });
+});
+
+test('hiding the loved special changes the suggestion', () => {
+  const ratings = { 'chef salad': 'love', 'cheese pizza': 'okay' };
+  const date = Object.keys(menu.days).find((k) => menu.days[k].entrees.some((e) => e.key === 'chef salad'));
+  assert.equal(suggestDay(menu.days[date], ratings, backups).reason, 'love');
+  const hidden = withoutHidden(menu, { 'chef salad': true });
+  assert.notEqual(suggestDay(hidden.days[date], ratings, backups).star?.key, 'chef salad');
 });

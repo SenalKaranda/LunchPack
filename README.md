@@ -6,6 +6,10 @@ each food 😍 🙂 🤢, and plans the week with them: loved specials → schoo
 and the Android app sends reminders and has a home-screen widget.
 
 - **Kid-first UI:** big pictures, emoji faces, a week "reveal" with confetti and sounds, and a 🌟 try-it challenge for new foods.
+- **Stars & rewards:** trying a new food (and planning a whole week) earns ⭐ stars; your kid spends them on rewards *you* set, with your prices.
+- **Calendar:** week, month and 3-month views, coloured by school lunch / lunchbox / still to choose / no school.
+- **Break-aware:** holidays and breaks come from the menu ("Winter Break · back to school Tue Jan 5") and show on Today, the calendar and the widget. Reminders say "no school tomorrow" and "back to school tomorrow", and skip planning nudges for weeks off.
+- **Grown-up-only foods:** some menus list entrées only adults can get (often a chef salad). Hide them and LunchPack never shows or suggests them.
 - **Every-day foods:** foods served almost daily (like cheese pizza) are auto-detected. They only make a day a school-lunch day if your kid spends one of a limited number of weekly 🍕 passes.
 - **Home-screen widget (Android):** "Today · School lunch: Beef Soft Taco 🌮" right on the home screen, in the app's colours.
 - **Private by design:** no accounts, no server. The school is entered in the app and stored on the device, never in this repo. The only network traffic is fetching the menu (and food photos) from MealViewer.
@@ -41,8 +45,8 @@ Because a Family Link tablet can't open the browser, install the APK directly:
    **Settings / App permissions** → turn on **Apps from unknown sources**. (Menu names differ a little between Family Link versions.)
 3. **Move the APK to the tablet:** USB cable, Quick Share, or Google Drive.
 4. **On the tablet:** open the APK with *Files*. If asked, allow *Files* to "install unknown apps", then tap **Install**.
-5. Open LunchPack. **Grown-ups go first** (about 2 minutes): paste the school's MealViewer link, check the
-   every-day foods and weekly passes, and turn on reminders (Android asks *you* to allow notifications).
+5. Open LunchPack. **Grown-ups go first** (about 2 minutes): paste the school's MealViewer link, hide any
+   grown-up-only foods, check the every-day foods and weekly passes, and turn on reminders (Android asks *you* to allow notifications).
    Then hand the tablet over: your kid picks a name and a buddy and starts rating foods.
    Reinstalling? The first screen can restore a backup instead.
 6. Optional: turn **Apps from unknown sources** back off in Family Link.
@@ -91,6 +95,37 @@ Without the secrets, CI still builds a *debug* APK, which cannot update a releas
 
 Auto choices can always be changed. After a *Try it!* day, the app asks "How was it?" and counts it as a brave-taster ⭐.
 Grown-ups can adjust which foods count as "every day" and how many passes there are per week (0–5).
+Hidden grown-up-only foods are left out before any of this runs. A day with nothing left for kids is a pack day.
+
+## Stars & rewards
+
+| Earns stars | Default | Set in Grown-ups |
+| --- | --- | --- |
+| 🌟 Trying a new food (after answering "How was it?") | 3 per food, once per food | 0–10 (0 = off) |
+| 📅 Planning a whole week (paid at the week reveal) | 1 per week | 0–10 (0 = off) |
+
+The kid spends stars on the rewards list (default: pick the family game, choose movie night, a later bedtime, a park trip).
+Grown-ups add, rename, re-price or delete rewards. They also see **Rewards to hand over**, mark each one *Given*, or *Undo* to refund it.
+They can add or take away stars. Stars are kept as a history, so changing a price or a star value never rewrites stars already earned.
+
+Why it rewards *trying*, and why the defaults aren't food: in a school-based study, small non-food rewards for tasting a disliked
+vegetable raised how much kids liked and ate it, without making them like it less
+([Cooke et al. 2011, *Psychological Science*](https://doi.org/10.1177/0956797610394662);
+[plain-English summary](https://www.bps.org.uk/research-digest/bribing-kids-eat-their-greens-really-does-work)).
+LunchPack never pays for eating amounts or for picking school lunch.
+
+## Breaks and holidays
+
+MealViewer marks each day off ("Winter Break: No School", "Staff Work Day - No School"). LunchPack groups days off in a row
+(weekends included) into one break, names it by its most common label, and finds the first school day after it.
+
+- **Today and the widget:** "❄️ No school! Winter Break · Back to school Tue Jan 5 (in 15 days)". A card warns two weeks ahead.
+- **Reminders** (Grown-ups → Reminders → *Days off*, sent at the pack-day time): "No school tomorrow" the evening before any day off;
+  "Back to school tomorrow" (with what lunch is) after a break of 3+ days. The weekly planning nudge is skipped when the coming week has no school.
+- **Calendar:** days off in blue, plus a list of the breaks ahead.
+
+The app downloads menus from last week to the end of the month after next (about 160 KB compressed), so the 3-month calendar is only
+as complete as the school's published menu.
 
 ## Home-screen widget
 
@@ -161,7 +196,9 @@ keyPassword=...
 ```
 www/                 the app (no bundler)
   js/menu.js         MealViewer fetch + normalize (pure)
-  js/engine.js       decision logic: suggestions, passes, week summary (pure)
+  js/engine.js       decision logic: suggestions, passes, week summary, hidden foods (pure)
+  js/breaks.js       breaks and holidays from the menu's no-school days (pure)
+  js/stars.js        star ledger: earning, spending, rewards to hand over (pure)
   js/reminders.js    which notifications to schedule (pure)
   js/notify.js       Android notifications via Capacitor LocalNotifications
   js/widget.js       home-screen widget snapshot (pure) + hand-off to Android
