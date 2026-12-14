@@ -396,7 +396,8 @@ textarea.input { min-height: 120px; font-family: ui-monospace, monospace; font-s
 .rcard .dn { font-size: 20px; font-weight: 600; }
 .rcard .big { font-size: 56px; line-height: 1; }
 .rcard .what { font-size: 15px; font-weight: 500; line-height: 1.2; }
-.reveal .summary { font-family: var(--font-fun); font-size: 24px; opacity: 0; transition: opacity .4s; }
+.reveal .summary { font-family: var(--font-fun); font-size: 24px; text-align: center; opacity: 0; transition: opacity .4s; }
+.reveal .summary > span { white-space: nowrap; }
 .reveal .summary.show { opacity: 1; }
 
 /* ---------- Onboarding ---------- */

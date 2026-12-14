@@ -815,6 +815,16 @@ function planSwitch() {
   }, label)));
 }
 
+/** A week with no school days to plan: a break, or a menu the school hasn't posted yet. */
+function noSchoolDaysCard(summary) {
+  const allNoSchool = summary.days.every((d) => d.suggestion.status === 'noschool');
+  const b = allNoSchool ? breakOn(breaks(), summary.days[0].date) || breakOn(breaks(), summary.days[4].date) : null;
+  return h('div', { class: 'card empty stack' },
+    h('div', { class: 'big-emoji' }, b ? b.emoji : allNoSchool ? '🏖️' : '🔮'),
+    h('h2', {}, b ? `No school: ${b.name}!` : allNoSchool ? 'No school this week!' : 'Menu not out yet'),
+    h('p', { class: 'muted' }, allNoSchool ? (backText(b) || 'Enjoy the break!') : 'The school hasn’t posted this week’s menu yet.'));
+}
+
 function viewPlan() {
   const m = menu();
   if (!m) return loadingOrError();
@@ -836,12 +846,7 @@ function viewPlan() {
   const out = h('div', {}, planSwitch(), nav);
 
   if (!summary.hasMenu) {
-    const allNoSchool = summary.days.every((d) => d.suggestion.status === 'noschool');
-    const b = allNoSchool ? breakOn(breaks(), summary.days[0].date) || breakOn(breaks(), summary.days[4].date) : null;
-    add(out, h('div', { class: 'card empty stack' },
-      h('div', { class: 'big-emoji' }, b ? b.emoji : allNoSchool ? '🏖️' : '🔮'),
-      h('h2', {}, b ? `No school: ${b.name}!` : allNoSchool ? 'No school this week!' : 'Menu not out yet'),
-      h('p', { class: 'muted' }, allNoSchool ? (backText(b) || 'Enjoy the break!') : 'The school hasn’t posted this week’s menu yet.')));
+    add(out, noSchoolDaysCard(summary));
     return out;
   }
 
@@ -1106,6 +1111,10 @@ function viewBox() {
 
   const out = h('div', {}, nav);
 
+  if (!summary.hasMenu) {
+    add(out, noSchoolDaysCard(summary));
+    return out;
+  }
   if (!summary.packDays.length) {
     add(out, h('div', { class: 'card empty stack' }, h('div', { class: 'big-emoji' }, '🏫'),
       h('h2', {}, summary.undecided.length ? 'No pack days yet' : 'No lunchboxes this week!'),
@@ -1656,7 +1665,9 @@ function revealOverlay(monday) {
     }
     return h('div', { class: 'rcard' }, h('div', { class: 'side front' }, '❓'), back);
   });
-  const sumEl = h('div', { class: 'summary' }, `🏫 ${summary.counts.school} school lunch${summary.counts.school === 1 ? '' : 'es'} · 🎒 ${summary.counts.pack} lunchbox${summary.counts.pack === 1 ? '' : 'es'}`);
+  const sumEl = h('div', { class: 'summary' },
+    h('span', {}, `🏫 ${summary.counts.school} school lunch${summary.counts.school === 1 ? '' : 'es'}`), ' · ',
+    h('span', {}, `🎒 ${summary.counts.pack} lunchbox${summary.counts.pack === 1 ? '' : 'es'}`));
   const closeBtn = h('button', { class: 'btn yellow big', style: { opacity: 0 }, onClick: closeModal }, 'Yay! 🎉');
   const el = h('div', { class: 'reveal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Week reveal' },
     h('h1', {}, name ? `${name}’s lunch week!` : 'Your lunch week!'),
